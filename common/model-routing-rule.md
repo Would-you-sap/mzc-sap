@@ -170,7 +170,7 @@ Skills that internally orchestrate **two or more phases** (e.g., `/mzc-sap:creat
 
 **When NOT to emit:**
 
-- Single-dispatch skills (`/mzc-sap:ask-consultant`, `/mzc-sap:trust-session`, `/mzc-sap:sap-option`, `/mzc-sap:sap-doctor`) — the `[Model: ...]` response prefix alone is sufficient.
+- Single-dispatch skills (`/mzc-sap:ask-consultant`, `/mzc-sap:trust-session`, `/mzc-sap:sap-option`, `/mzc-sap:check`) — the `[Model: ...]` response prefix alone is sufficient.
 - Pure main-thread work inside a phase (no `Agent(...)` call).
 
 **Relationship to Response Prefix:**

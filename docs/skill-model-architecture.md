@@ -31,7 +31,7 @@ Every skill targets a specific main-thread tier via its `model:` frontmatter —
 |---|---|---|
 | `trust-session` | Haiku | Pure file editing + regex extraction, no domain judgment |
 | `sap-option` | Haiku | Interactive config editor, regex validation, secret masking |
-| `sap-doctor` | Haiku | 5-layer static checklist + structured PASS/FAIL report |
+| `check` | Haiku | 5-layer static checklist + structured PASS/FAIL report |
 | `mcp-setup` | Haiku | Reference documentation, optional `check` subcommand |
 | `ask-consultant` | Haiku | Intake + keyword routing + output formatting |
 | `setup` | Haiku | Configuration workflow (Q&A + Bash CLI + template MCP) |
@@ -55,7 +55,7 @@ Pure local file operations. No Agent calls.
 #### `sap-option` — Haiku main, 0 dispatches
 2 MCP reads (`GetSession`, `GetInactiveObjects`) for the status panel; rest is interactive editing.
 
-#### `sap-doctor` — Haiku main, 0 dispatches
+#### `check` — Haiku main, 0 dispatches
 ~15 MCP probes across 6 layers (plugin / MCP / SAP / required objects / config / RFC backend).
 
 #### `mcp-setup` — Haiku main, 0 dispatches

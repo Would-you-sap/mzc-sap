@@ -5,9 +5,9 @@ import { join } from 'path';
 const SKILLS_DIR = join(__dirname, '..', '..', 'skills');
 
 const EXPECTED_SKILLS = [
-  'analyze-cbo-obj', 'analyze-code', 'analyze-symptom', 'ask-consultant',
+  'analyze-cbo-obj', 'analyze-code', 'analyze-symptom', 'ask-consultant', 'check',
   'compare-programs', 'create-object', 'create-program', 'deep-interview', 'design-lead', 'humanize-ko',
-  'mcp-setup', 'program-to-spec', 'release', 'sap-diagram', 'sap-doctor', 'sap-guide-docx',
+  'mcp-setup', 'program-to-spec', 'release', 'sap-diagram', 'sap-guide-docx',
   'sap-option', 'sapgui-mockup', 'setup', 'team', 'trust-session',
 ];
 

@@ -160,7 +160,7 @@ f.addEventListener('submit',function(ev){
           +'포인터: '+j.pointer+'\\n'
           +'validate: '+(j.validate&&j.validate.ok?'0 err/0 warn':JSON.stringify(j.validate))+'\\n'
           +(j.savedTo?('입력 저장: '+j.savedTo+'\\n'):'')
-          +'\\n다음: 이 폴더로 Code 세션 열고 콜드 재시작 → /mzc-sap:sap-doctor 로 실연결/Z헬퍼 확인 (대상 서버 켜져 있어야 함).';
+          +'\\n다음: 이 폴더로 Code 세션 열고 콜드 재시작 → /mzc-sap:check 로 실연결/Z헬퍼 확인 (대상 서버 켜져 있어야 함).';
       } else { out.className='err'; out.textContent='실패 · '+(j.error||'알 수 없는 오류'); }
       go.disabled=false; go.textContent='저장 & 설치 실행';
     })

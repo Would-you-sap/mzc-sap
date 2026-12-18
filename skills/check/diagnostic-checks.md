@@ -1,6 +1,6 @@
-# sap-doctor Diagnostic Checks
+# check Diagnostic Checks
 
-Detailed diagnostic checklist for `mzc-sap:sap-doctor`. Referenced from `SKILL.md` → `<Diagnostic_Checks>`.
+Detailed diagnostic checklist for `mzc-sap:check`. Referenced from `SKILL.md` → `<Diagnostic_Checks>`.
 
 Run all checks in order. Report PASS / FAIL / WARN for each.
 

@@ -221,7 +221,7 @@ function ensureVendorPackageJson() {
 async function main() {
   if (isCheck) {
     const status = checkInstallation();
-    // Exit codes consumed by /mzc-sap:sap-doctor and /mzc-sap:mcp-setup:
+    // Exit codes consumed by /mzc-sap:check and /mzc-sap:mcp-setup:
     //   0 — ok or unverified (non-fatal; `unverified` surfaces as WARN upstream)
     //   1 — vendor not installed at all
     //   2 — vendor installed but pinned SHA drift

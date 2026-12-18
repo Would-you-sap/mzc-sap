@@ -43,7 +43,7 @@
 | `mzc-sap:setup` | プラグインセットアップ — MCP サーバー自動インストール、SPRO 構成生成、ブロックリストフックインストール |
 | `mzc-sap:mcp-setup` | スタンドアロン MCP ABAP ADT サーバーインストール/再構成ガイド |
 | `mzc-sap:sap-option` | `.mzc-sap/sap.env` の表示/編集 (認証、RFC バックエンド、ブロックリスト、アクティブモジュール) |
-| `mzc-sap:sap-doctor` | プラグイン + MCP + SAP 診断 (6 レイヤー) |
+| `mzc-sap:check` | プラグイン + MCP + SAP 診断 (6 レイヤー) |
 | `mzc-sap:create-object` | ABAP オブジェクト作成 (ハイブリッドモード — トランスポート + パッケージ確認、作成、アクティブ化) |
 | `mzc-sap:create-program` | フル ABAP プログラムパイプライン — Main+Include、OOP/Procedural、ALV、Dynpro、Text Elements、ABAP Unit |
 | `mzc-sap:program-to-spec` | ABAP プログラムを機能/技術仕様にリバースエンジニアリング (Markdown / Excel) |
@@ -116,7 +116,7 @@ Socratic scope narrowing で ABAP プログラムを仕様書にリバースエ�
 ### `/mzc-sap:release`
 CTS トランスポートリリースワークフロー — リスト、検証、リリース、インポート確認。
 
-### `/mzc-sap:sap-doctor`
+### `/mzc-sap:check`
 プラグイン + MCP + SAP 接続診断。問題発生時に最初に実行。
 
 ### `/mzc-sap:sap-option`
@@ -372,7 +372,7 @@ Screen / GUI Status / Text Element 操作は SAP の RFC 有効 FM にディス�
 | `gateway` | mzc-sap-rfc-gateway ミドルウェアへ HTTPS | 10+ チーム、中央集約 |
 | 🆕 `zrfc` | HTTPS ICF ハンドラ `/sap/bc/rest/zmcp_rfc` | SOAP 閉鎖 + OData Gateway 困難 (典型的 ECC)。SDK・Gateway 不要 — クラス + SICF ノード 1 つ |
 
-`/mzc-sap:sap-option` でいつでも切替、MCP 再接続、`/mzc-sap:sap-doctor` で検証。
+`/mzc-sap:sap-option` でいつでも切替、MCP 再接続、`/mzc-sap:check` で検証。
 
 ## 🏢 RFC ゲートウェイ (Enterprise デプロイ)
 

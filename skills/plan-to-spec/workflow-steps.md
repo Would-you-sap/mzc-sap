@@ -46,7 +46,7 @@ Step 1의 오브젝트 목록 전량에 대해:
 ## Step 4 — 빌더 작성 · 생성
 
 1. **화면 그림 준비** (선택화면·결과 화면·팝업이 있는 유형만): `/mzc-sap:sapgui-mockup` 으로 시안을 만들고(이미 있으면 그것을 쓴다) `build_single.py` 로 묶은 뒤 `sapgui-mockup/scripts/capture_screens.py` 로 Quartz 테마 그림을 `.mzc-sap/specs/_td/img_<KEY>/` 에 뽑는다. 선택화면은 `spec=1` 로 찍어 번호를 단다. 규칙은 `fd-funcspec.md` §7.1.
-2. `fd-skeleton.py`를 복사해 `.mzc-sap/specs/_td/build_fd_<KEY>.py` 생성, `fd-funcspec.md` 사양대로 채운다. 색·서체·도우미 함수는 스켈레톤 그대로 쓰고 바꾸지 않는다. 화면은 `shot()` + `callouts()`, 신규 테이블·구조는 SE11 패널(`screen_open()` ~ `screen_close()`)로 넣는다. 새 도메인·데이터 엘리먼트와 테이블의 통화·수량 참조는 SE11 입력값 표로 넣는다 (`fd-funcspec.md` §7.3).
+2. 프로젝트의 `.mzc-sap/templates/` 에 `FD_Template_ProgramSpec*.xlsx` 가 없으면 이 스킬 폴더의 `assets/FD_Template_ProgramSpec.xlsx` 를 그 폴더로 복사한다. 사용자가 다른 템플릿 파일을 주면 같은 폴더에 `FD_Template_ProgramSpec_<이름>.xlsx` 로 복사한다. 그다음 `fd-skeleton.py`를 복사해 `.mzc-sap/specs/_td/build_fd_<KEY>.py` 생성, `fd-funcspec.md` 사양대로 채운다. 빌더는 자기 위치 기준 `../../templates/` 에서 템플릿을 찾으므로 `TPL` 에 경로를 적지 않는다. 색·서체·도우미 함수는 스켈레톤 그대로 쓰고 바꾸지 않는다. 화면은 `shot()` + `callouts()`, 신규 테이블·구조는 SE11 패널(`screen_open()` ~ `screen_close()`)로 넣는다. 새 도메인·데이터 엘리먼트와 테이블의 통화·수량 참조는 SE11 입력값 표로 넣는다 (`fd-funcspec.md` §7.3).
 3. 실행 → xlsx 생성. verify 출력의 그림 수(표지 그림 + 본문 그림)를 확인한다.
 4. Excel 에서 열거나 PDF 로 내보내 눈으로 확인한다: 그림이 아래 행과 겹치지 않는지, 글자가 잘리지 않는지, 번호 주석 표의 순서가 그림의 번호와 같은지.
 5. 렌더링은 `sap-writer` 디스패치 가능 (mode: "dontAsk"), 검증·확정 판단은 메인이 유지.

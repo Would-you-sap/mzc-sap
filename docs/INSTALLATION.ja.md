@@ -54,7 +54,7 @@ Claude Code セッション内で:
 
 ```bash
 /mzc-sap:setup                # フルウィザード (デフォルト)
-/mzc-sap:setup doctor         # /mzc-sap:sap-doctor へルーティング
+/mzc-sap:setup check          # /mzc-sap:check へルーティング
 /mzc-sap:setup mcp            # /mzc-sap:mcp-setup へルーティング
 /mzc-sap:setup spro           # SPRO 設定自動抽出のみ
 /mzc-sap:setup customizations # Z*/Y* 拡張・エクステンションインベントリのみ
@@ -126,7 +126,7 @@ Tier enum (`DEV` / `QA` / `PRD`) が readonly 強制の基準: QA/PRD プロフ�
 
 ### ヘルス & メンテナンス
 
-- ヘルスチェック: `/mzc-sap:sap-doctor`
+- ヘルスチェック: `/mzc-sap:check`
 - 認証情報ローテーション / 業界変更 / L2 MCP ブロックリスト調整: `/mzc-sap:sap-option`
 - SPRO 再抽出: `/mzc-sap:setup spro` (アクティブプロファイル必須)
 - カスタマイズインベントリ再実行: `/mzc-sap:setup customizations` (アクティブプロファイル必須)

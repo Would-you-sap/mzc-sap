@@ -3,6 +3,36 @@
 All notable changes to **MZC-SAP** will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.2] — 2026-12-18
+
+### Changed — 스킬 이름 `sap-doctor` 를 `check` 로
+
+점검 스킬을 `/mzc-sap:check` 로 부른다. 폴더는 `skills/check/` 이고 문서, 스크립트 안내 문구, 테스트의 스킬 목록을 같이 바꿨다.
+`/mzc-sap:setup check` 로도 들어갈 수 있고 예전 인자 `doctor` 도 받는다.
+
+### Changed — plan-to-spec: 기본 FD 템플릿을 스킬에 넣고 상대 경로로 읽기
+
+`fd-skeleton.py` 의 `TPL` 이 개인 PC 의 절대 경로여서 다른 PC 에서는 빌더가 멈췄다.
+
+- **`assets/FD_Template_ProgramSpec.xlsx`**: 서식만 든 기본 템플릿을 스킬에 넣었다. 시트는 `0.표지`, `1. 개요`, `3_테이블 목록`,
+  `4. 개발 시 테스트 Data`, `(Opt.) ※유의사항` 다섯 개다. 예시 시트, 예시 값, 표지 로고, 외부 링크는 없다.
+- **`fd-skeleton.py`**: `find_template()` 이 환경 변수 `MZC_SAP_FD_TEMPLATE`, 프로젝트의 `.mzc-sap/templates/`, 스킬의 `assets/`
+  순서로 찾는다. 프로젝트 폴더에 `FD_Template_ProgramSpec_<이름>.xlsx` 가 있으면 기본 템플릿보다 먼저 쓴다.
+- **`workflow-steps.md`, `SKILL.md`**: 프로젝트에 템플릿이 없으면 스킬의 기본 템플릿을 `.mzc-sap/templates/` 로 복사하는 절차를
+  넣고 개인 PC 경로를 가리키던 예시 두 줄을 뺐다.
+
+검증: 같은 빌더를 원래 프로젝트 템플릿과 기본 템플릿으로 각각 실행해 공통 시트 7개의 셀 52,240개를 대조했고 값과 서식 차이가
+없었다.
+
+### Changed — 설치: MCP 서버를 플러그인에 포함
+
+- MCP 서버(`vendor/abap-mcp-adt`)의 소스와 빌드 결과물을 저장소에 넣었다. `scripts/build-mcp-server.mjs` 는 서버를 받지 않고
+  실행에 필요한 npm 패키지만 설치한다.
+- 서버 `package.json` 에서 `pino`, `pino-pretty` 의 개발용 중복 선언을 지웠다. 실행용만 설치할 때 두 패키지가 빠져 서버가 뜨지
+  않았다.
+- **`README.md`**: 설치 순서와, Claude Code 가 읽고 그대로 실행하는 "Claude 용 설치 절차"를 넣었다.
+- 설치 문서의 마켓플레이스 주소를 HTTPS 전체로 바꿨다. 줄인 꼴은 SSH 로 받으려 해서 SSH 키가 없는 PC 에서 실패한다.
+
 ## [0.16.1] — 2026-12-17
 
 ### Changed — plan-to-spec: DDIC 생성 STEP 에 SE11 입력값 표

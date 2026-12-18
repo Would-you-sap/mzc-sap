@@ -54,7 +54,7 @@ Für spätere Updates:
 
 ```bash
 /mzc-sap:setup                # Voller Wizard (Standard)
-/mzc-sap:setup doctor         # Routet zu /mzc-sap:sap-doctor
+/mzc-sap:setup check          # Routet zu /mzc-sap:check
 /mzc-sap:setup mcp            # Routet zu /mzc-sap:mcp-setup
 /mzc-sap:setup spro           # Nur SPRO-Konfig-Autoextraktion
 /mzc-sap:setup customizations # Nur Z*/Y* Enhancement- + Extension-Inventar
@@ -126,7 +126,7 @@ Der Wizard stellt **eine Frage nach der anderen** — kein kompletter Fragenkata
 
 ### Health & Wartung
 
-- Health-Check: `/mzc-sap:sap-doctor`
+- Health-Check: `/mzc-sap:check`
 - Credentials rotieren / Branche ändern / L2-MCP-Blocklist anpassen: `/mzc-sap:sap-option`
 - SPRO neu extrahieren: `/mzc-sap:setup spro` (aktives Profil erforderlich)
 - Customizing-Inventar erneut ausführen: `/mzc-sap:setup customizations` (aktives Profil erforderlich)

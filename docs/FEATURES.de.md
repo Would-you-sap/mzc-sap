@@ -43,7 +43,7 @@
 | `mzc-sap:setup` | Plugin-Setup — Auto-Installation des MCP-Servers, SPRO-Konfig generieren, Blocklist-Hook installieren |
 | `mzc-sap:mcp-setup` | Eigenständiger MCP ABAP ADT Server Install-/Rekonfig-Guide |
 | `mzc-sap:sap-option` | `.mzc-sap/sap.env` anzeigen/bearbeiten (Credentials, RFC-Backend, Blocklist, aktive Module) |
-| `mzc-sap:sap-doctor` | Plugin + MCP + SAP Diagnose (6 Schichten) |
+| `mzc-sap:check` | Plugin + MCP + SAP Diagnose (6 Schichten) |
 | `mzc-sap:create-object` | ABAP-Objekterstellung (Hybrid-Mode — Transport + Paket bestätigen, erstellen, aktivieren) |
 | `mzc-sap:create-program` | Volle ABAP-Programm-Pipeline — Main+Include, OOP/Prozedural, ALV, Dynpro, Text Elements, ABAP Unit |
 | `mzc-sap:program-to-spec` | ABAP-Programm zu Fach-/Technikspezifikation reverse-engineeren (Markdown / Excel) |
@@ -116,7 +116,7 @@ Koordinierte parallele Agent-Ausführung über native Claude Code Teams.
 ### `/mzc-sap:release`
 CTS-Transport-Release-Workflow — auflisten, validieren, freigeben, Import bestätigen.
 
-### `/mzc-sap:sap-doctor`
+### `/mzc-sap:check`
 Plugin + MCP + SAP Konnektivitätsdiagnose. Das erste, was man ausführt, wenn etwas nicht stimmt.
 
 ### `/mzc-sap:sap-option`
@@ -372,7 +372,7 @@ Screen / GUI Status / Text Element Operationen dispatchen über RFC-fähige FMs 
 | `gateway` | HTTPS zu mzc-sap-rfc-gateway Middleware | 10+ Teams, zentralisiert |
 | 🆕 `zrfc` | HTTPS ICF-Handler `/sap/bc/rest/zmcp_rfc` | SOAP zu, OData Gateway schwierig (typisches ECC). Kein SDK, kein Gateway — eine Klasse + ein SICF-Node |
 
-Jederzeit wechseln via `/mzc-sap:sap-option`, MCP neu verbinden, mit `/mzc-sap:sap-doctor` verifizieren.
+Jederzeit wechseln via `/mzc-sap:sap-option`, MCP neu verbinden, mit `/mzc-sap:check` verifizieren.
 
 ## 🏢 RFC-Gateway (Enterprise Deployment)
 

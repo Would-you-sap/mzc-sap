@@ -54,7 +54,7 @@ To update later:
 
 ```bash
 /mzc-sap:setup                # full wizard (default)
-/mzc-sap:setup doctor         # route to /mzc-sap:sap-doctor
+/mzc-sap:setup check          # route to /mzc-sap:check
 /mzc-sap:setup mcp            # route to /mzc-sap:mcp-setup
 /mzc-sap:setup spro           # SPRO config auto-extraction only
 /mzc-sap:setup customizations # Z*/Y* enhancement + extension inventory only
@@ -126,7 +126,7 @@ The wizard asks **one question at a time** — never dumps the whole questionnai
 
 ### Health & maintenance
 
-- Verify health: `/mzc-sap:sap-doctor`
+- Verify health: `/mzc-sap:check`
 - Rotate credentials / change industry / adjust L2 MCP blocklist: `/mzc-sap:sap-option`
 - Re-extract SPRO later: `/mzc-sap:setup spro` (requires an active profile)
 - Re-run customization inventory: `/mzc-sap:setup customizations` (requires an active profile)

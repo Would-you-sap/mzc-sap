@@ -80,7 +80,7 @@ Installed at: `${CLAUDE_PLUGIN_ROOT}/vendor/abap-mcp-adt/` (internal directory n
 3. **Verify the connection**
    After restarting Claude Code (or reconnecting MCP via `/mcp`), run:
    ```
-   /mzc-sap:sap-doctor
+   /mzc-sap:check
    ```
    Or manually test by calling `GetSession` — it should return your SAP system ID, client, and username.
 

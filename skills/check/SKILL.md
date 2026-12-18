@@ -1,16 +1,16 @@
 ---
-name: mzc-sap:sap-doctor
-description: Diagnose MZC-SAP plugin health, MCP server connectivity, and SAP system connection (renamed from `doctor` to avoid conflict with Claude Code's built-in `/doctor`)
+name: mzc-sap:check
+description: Diagnose MZC-SAP plugin health, MCP server connectivity, and SAP system connection (formerly `sap-doctor`)
 level: 2
 ---
 
-# MZC-SAP Doctor
+# MZC-SAP Check
 
 Diagnoses the full MZC-SAP stack: plugin installation, MCP server status, and live SAP system connectivity. Reports findings with actionable fixes for each issue found.
 
 
 <Purpose>
-mzc-sap:sap-doctor runs a structured health check across three layers: the MZC-SAP plugin itself, the mcp-abap-adt MCP server registration, and the live SAP system connection. It surfaces problems with clear remediation steps so you can get back to development quickly.
+mzc-sap:check runs a structured health check across three layers: the MZC-SAP plugin itself, the mcp-abap-adt MCP server registration, and the live SAP system connection. It surfaces problems with clear remediation steps so you can get back to development quickly.
 </Purpose>
 
 <Response_Prefix>
@@ -30,7 +30,7 @@ Every response triggered by this skill MUST begin with `[Model: <main-model> · 
 </Diagnostic_Checks>
 
 <Cache_Management>
-`/mzc-sap:sap-doctor` accepts two cache flags passed via `{{ARGUMENTS}}`:
+`/mzc-sap:check` accepts two cache flags passed via `{{ARGUMENTS}}`:
 
 - `--prune` — after running the normal diagnostic report, invoke `node "<plugin>/scripts/prune-cache.mjs"` (dry-run) and render its output directly. No files are deleted.
 - `--prune --yes` — after the normal report, invoke the script with `--yes` to actually delete every stale version directory.
@@ -40,7 +40,7 @@ Always show the ACTIVE version first and explicitly exclude it from deletion. If
 
 <Output_Format>
 ```
-MZC-SAP Doctor Report
+MZC-SAP Check Report
 ====================
 Plugin Health       [PASS]  v0.2.2 (cache matches marketplace)
 MCP Server          [PASS]  plugin:mzc-sap:sap responding, bridge preflight OK
@@ -52,13 +52,13 @@ Cache Hygiene       [WARN]  3 stale versions consuming 1.7 GB (0.5.4, 0.6.0, 0.6
 Issues Found: 0 errors, 2 warnings
 
 Fix: Activate ZCL_S4SAP_CM_ALV, or re-run /mzc-sap:setup wizard step 9b
-     /mzc-sap:sap-doctor --prune --yes   (reclaim 1.7 GB)
+     /mzc-sap:check --prune --yes   (reclaim 1.7 GB)
 ```
 
 Second example — connectivity failure gating Layer 4:
 
 ```
-MZC-SAP Doctor Report
+MZC-SAP Check Report
 ====================
 Plugin Health       [PASS]  v0.2.2
 MCP Server          [FAIL]  plugin:mzc-sap:sap not responding
@@ -83,7 +83,7 @@ Fix: Run /mzc-sap:mcp-setup to install and register plugin:mzc-sap:sap
 - Any 9a/9b object inactive -> activate via ADT, or re-run the matching wizard step to reinstall source and activate
 - Missing config -> run `/mzc-sap:setup` wizard
 - Authorization errors -> display required authorization objects (S_DEVELOP, S_TRANSPRT)
-- Stale cache ≥ 500 MB -> `/mzc-sap:sap-doctor --prune` to preview, then `/mzc-sap:sap-doctor --prune --yes` to delete
+- Stale cache ≥ 500 MB -> `/mzc-sap:check --prune` to preview, then `/mzc-sap:check --prune --yes` to delete
 - All pass -> "MZC-SAP is healthy. System: {SID} Client: {client} User: {user}"
 </Remediation_Routing>
 

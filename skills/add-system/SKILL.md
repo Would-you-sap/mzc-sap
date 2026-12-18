@@ -31,12 +31,12 @@ Adding a system with `/mzc-sap:setup` is a multi-step interactive wizard. This s
 2. Read the printed URL (`http://127.0.0.1:47600/<nonce>`) and give it to the user. The script also tries to auto-open the default browser.
 3. Tell the user to fill the fields and click **저장 & 설치 실행**. On submit the backend creates: `~/.mzc-sap/profiles/<alias>/{sap.env,config.json}`, the OS-keychain entry `mzc-sap/<alias>/<user>`, the work dir `<systemsRoot>/<sid>` + `active-profile.txt`, and runs `validate`. The form shows the result inline.
 4. When the user says they are done, **stop the background process** (it holds the port).
-5. Then hand off Phase 2 (needs a session bound to the new system — one-session=one-system): open a Code session in the created work dir `<systemsRoot>/<sid>` → cold-restart → `/mzc-sap:sap-doctor` for the live connection + Z-helper (9a/9b) status. The Z-helper install itself is NOT done by this skill.
+5. Then hand off Phase 2 (needs a session bound to the new system — one-session=one-system): open a Code session in the created work dir `<systemsRoot>/<sid>` → cold-restart → `/mzc-sap:check` for the live connection + Z-helper (9a/9b) status. The Z-helper install itself is NOT done by this skill.
 </Workflow>
 
 <Scope_Boundary>
 - **Fully automated here**: profile `sap.env` + `config.json`, keychain password, work dir + active-profile pointer, `validate`.
-- **NOT here**: live connection test and Z-helper (9a/9b) install — both require a session bound to the target system plus (for 9a) a manual SE37 RFC-enable and an RFC-backend registration. Direct the user to open the work dir + cold-restart + `/mzc-sap:sap-doctor` afterward.
+- **NOT here**: live connection test and Z-helper (9a/9b) install — both require a session bound to the target system plus (for 9a) a manual SE37 RFC-enable and an RFC-backend registration. Direct the user to open the work dir + cold-restart + `/mzc-sap:check` afterward.
 - **Duplicate guard**: `sap-profile-cli add` refuses if the alias already exists — the form surfaces the error; nothing is overwritten.
 </Scope_Boundary>
 

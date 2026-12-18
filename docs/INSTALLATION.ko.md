@@ -54,7 +54,7 @@ Claude Code 세션 안에서:
 
 ```bash
 /mzc-sap:setup                # 전체 위저드 (기본)
-/mzc-sap:setup doctor         # /mzc-sap:sap-doctor로 라우팅
+/mzc-sap:setup check          # /mzc-sap:check로 라우팅
 /mzc-sap:setup mcp            # /mzc-sap:mcp-setup으로 라우팅
 /mzc-sap:setup spro           # SPRO 설정 자동 추출만
 /mzc-sap:setup customizations # Z*/Y* 확장/증설 인벤토리만
@@ -126,7 +126,7 @@ Tier enum (`DEV` / `QA` / `PRD`)은 readonly 강제의 기준: QA/PRD는 `Create
 
 ### 상태 점검 & 유지보수
 
-- 상태 점검: `/mzc-sap:sap-doctor`
+- 상태 점검: `/mzc-sap:check`
 - 자격증명 로테이션 / 산업 변경 / L2 MCP 블록리스트 조정: `/mzc-sap:sap-option`
 - SPRO 재추출: `/mzc-sap:setup spro` (활성 프로필 필요)
 - 커스터마이징 인벤토리 재실행: `/mzc-sap:setup customizations` (활성 프로필 필요)

@@ -67,7 +67,7 @@ Enforcement: L1 agent instructions → L2 this file → L3 `PreToolUse` hook (`s
 - `/mzc-sap:design-lead` — Consultant-less design lead: takes meeting notes / transcripts / chat logs / one-line change requests, splits them into an agenda table (scope: this development / another program or module / business action; status: confirmed / agreed / open / idea), asks the user to confirm the agreed items in one go, verifies facts against system data before designing (fill rates, row types, links from both sides), then drives design → implementation → verification with light decision records (`assets/records/`). Small changes take a one-answer fast path. References: `intake.md`, `fact-check.md`, `delivery.md`, `cases.md`. Hands off to `sapgui-mockup` / `plan-to-spec` / `create-program` where they fit
 - `/mzc-sap:mcp-setup` — MCP ABAP ADT server configuration guide
 - `/mzc-sap:sap-option` — View and edit `.mzc-sap/sap.env` (credentials, industry, blocklist profile, HUD limits)
-- `/mzc-sap:sap-doctor` — Diagnose plugin / MCP / SAP connection health
+- `/mzc-sap:check` — Diagnose plugin / MCP / SAP connection health
 - `/mzc-sap:add-system` — Add a new SAP system (profile) via a local web form (wraps `sap-profile-cli add`); form-based alternative to the setup wizard's profile step
 - `/mzc-sap:trust-session` — INTERNAL-ONLY — session-wide MCP permission bootstrap; direct invocation is rejected
 

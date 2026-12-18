@@ -236,5 +236,5 @@ If your organisation has BOTH SOAP blocked AND is unwilling to install `node-rfc
 - [mzc-sap plugin README](../README.md)
 - [abap-mcp-adt (MCP server)](../vendor/abap-mcp-adt/README.md) — contains `src/lib/odataRfc.ts`
 - SAP Note 1797736 — Gateway error log analysis
-- `/mzc-sap:sap-doctor` → Layer 6.odata — automated checks
+- `/mzc-sap:check` → Layer 6.odata — automated checks
 - `/mzc-sap:sap-option` → "rfc" group — edit the OData env vars

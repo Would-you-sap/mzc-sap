@@ -38,7 +38,7 @@ After the escalation agent returns a diagnosis + remediation checklist, the main
 
 ```bash
 /mzc-sap:setup                  # full setup wizard
-/mzc-sap:setup doctor           # diagnose installation and SAP connection
+/mzc-sap:setup check            # diagnose installation and SAP connection
 /mzc-sap:setup mcp              # configure abap-mcp-adt MCP server
 /mzc-sap:setup spro             # auto-generate SPRO config from S/4HANA system
 /mzc-sap:setup customizations   # extract customer Z*/Y* enhancements + extensions
@@ -49,7 +49,7 @@ After the escalation agent returns a diagnosis + remediation checklist, the main
 Process the request by the **first argument only**:
 
 - No argument, `wizard`, or `--force` → run the full setup wizard (Steps 0–13). **Read `wizard-steps.md`** (in this skill folder) and execute the steps defined there in order. Step 0 performs legacy detection + profile bootstrap before any question.
-- `doctor` → route to `/mzc-sap:sap-doctor` with remaining args
+- `check` (also accepts `doctor`) → route to `/mzc-sap:check` with remaining args
 - `mcp` → route to `/mzc-sap:mcp-setup` with remaining args
 - `spro` → **Active-profile precondition** (decision §4.5): if `<project>/.mzc-sap/active-profile.txt` is absent AND `~/.mzc-sap/profiles/` is empty, error out with `"No active SAP profile — run /mzc-sap:setup (full wizard) first"`. If the pointer is absent but profiles exist, error with `"No active profile — use /mzc-sap:sap-option switch <alias>"`. Otherwise, run SPRO config auto-generation — **read `spro-auto-generation.md`** and follow its 3 steps.
 - `customizations` (also accepts `cust` / `enhancements`) → same active-profile precondition as `spro`. Then run customer enhancement + extension extraction — **read `customization-auto-generation.md`** and follow its 3 steps.
@@ -102,7 +102,7 @@ The plugin ships a mzc-sap-branded status line that activates automatically on i
 
 ## Notes
 
-- `/mzc-sap:sap-doctor`, `/mzc-sap:mcp-setup`, `/mzc-sap:sap-option` remain valid direct entrypoints. Prefer `/mzc-sap:setup` in documentation and user guidance.
+- `/mzc-sap:check`, `/mzc-sap:mcp-setup`, `/mzc-sap:sap-option` remain valid direct entrypoints. Prefer `/mzc-sap:setup` in documentation and user guidance.
 - **Configuration layout (0.6.0 multi-profile)**:
   - **User home** (profile definitions, shared across repos):
     - `~/.mzc-sap/profiles/<alias>/sap.env` — MCP-server env; password is stored in the OS keychain and referenced via `SAP_PASSWORD=keychain:mzc-sap/<alias>/<user>`.

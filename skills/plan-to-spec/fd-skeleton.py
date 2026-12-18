@@ -14,7 +14,28 @@ from openpyxl.utils import get_column_letter
 from openpyxl.drawing.image import Image as XLImage
 
 # ══════════════════════════════ SPEC: 오브젝트 메타 [FILL]
-TPL = r"C:\uju\sap\SED\.mzc-sap\templates\FD_Template_ProgramSpec_SD_sample_V0.1.xlsx"
+HERE = os.path.dirname(os.path.abspath(__file__))
+KEY = os.path.splitext(os.path.basename(__file__))[0].replace("build_fd_", "")
+
+def find_template():
+    """FD 템플릿을 찾는다. PC 가 바뀌어도 되도록 절대 경로를 적지 않는다. 찾는 순서:
+    1) 환경 변수 MZC_SAP_FD_TEMPLATE 에 적은 파일
+    2) 이 빌더 기준 ../../templates/FD_Template_ProgramSpec*.xlsx (프로젝트의 .mzc-sap/templates/.
+       여럿이면 프로젝트 서식 FD_Template_ProgramSpec_<이름>.xlsx 가 먼저, 기본 템플릿이 마지막)
+    3) 이 파일 옆 assets/FD_Template_ProgramSpec.xlsx (스킬 폴더에서 바로 돌릴 때)"""
+    import glob
+    proj_dir = os.path.abspath(os.path.join(HERE, "..", "..", "templates"))
+    cands = [os.environ.get("MZC_SAP_FD_TEMPLATE", "")]
+    found = glob.glob(os.path.join(proj_dir, "FD_Template_ProgramSpec*.xlsx"))
+    # 프로젝트 서식(FD_Template_ProgramSpec_<이름>.xlsx)이 스킬에서 복사해 둔 기본 템플릿보다 먼저다
+    cands += sorted(found, key=lambda p: (os.path.basename(p) == "FD_Template_ProgramSpec.xlsx", os.path.basename(p)))
+    cands += [os.path.join(HERE, "assets", "FD_Template_ProgramSpec.xlsx")]
+    for p in cands:
+        if p and os.path.isfile(p): return os.path.abspath(p)
+    raise SystemExit("FD 템플릿 없음. plan-to-spec 스킬 폴더의 assets/FD_Template_ProgramSpec.xlsx 를 "
+                     + proj_dir + " 에 복사한 뒤 다시 실행한다")
+
+TPL = find_template()
 OUT_DIR = r"[FILL] 출력 폴더"
 FM = {"id": "[FILL] ZXX_...", "name_ko": "[FILL]", "name_en": "[FILL]",
       "module": "[FILL]", "devno": "TBD", "gapid": "GAP-XX-TBD", "tcode": "TBD", "ptype": "[FILL] R / RF / ...",
@@ -23,8 +44,6 @@ DST = os.path.join(OUT_DIR, "(SAP 모듈 %s)_%s_Program Spec_%s - %s_%s.xlsx"
                    % (FM["module"], FM["devno"], FM["id"], FM["name_ko"], FM["version"]))
 # 환경 변수 FD_OUT_SUFFIX 를 주면 파일 이름 끝에 붙인다 (기존 파일을 덮어쓰지 않고 견줄 때)
 if os.environ.get("FD_OUT_SUFFIX"): DST = DST.replace(".xlsx", os.environ["FD_OUT_SUFFIX"] + ".xlsx")
-HERE = os.path.dirname(os.path.abspath(__file__))
-KEY = os.path.splitext(os.path.basename(__file__))[0].replace("build_fd_", "")
 IMG_DIR = os.path.join(HERE, "img_" + KEY)          # capture_screens.py 의 출력 폴더
 
 def L(s): return s.strip("\n").split("\n")          # 여러 줄 문자열 → 줄 목록 (dcode, qcode 용)

@@ -65,7 +65,7 @@ If neither A nor B is possible (user lacks both Basis contact and `/IWBEP/SB` au
 
 This is a **partial** workaround — it writes the minimum SRH/OHD/SRG rows but may leave some related tables under-populated (descriptions, SHM cache flags). Full Basis registration remains preferred because it populates all related tables and respects transport discipline.
 
-## Verification — `/mzc-sap:sap-doctor` Layer 6.odata
+## Verification — `/mzc-sap:check` Layer 6.odata
 
 After the user confirms service is registered, verify end-to-end:
 

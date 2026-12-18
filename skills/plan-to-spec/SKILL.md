@@ -48,7 +48,7 @@ level: 2
 |---|---|
 | `.txt` / `.md` — 회의록·노트(클로바노트 덤프 포함) | **기획 텍스트 원천**. 발화에서 요구·산식·조건·미확정을 추출 (Step 1) |
 | `.xlsx` — 업무 측 초안/원안 요구 문서 | **원안**으로 확정 — 요구의 출처이자 검증 대상. 원안의 쿼리 스케치·테이블 언급은 전량 실측 검증 목록에 올린다 |
-| `.xlsx` — 프로젝트 FD 템플릿 또는 기존 FD 산출물 | **서식 시그니처의 원천**. 없으면 기본 템플릿(`fd-funcspec.md` §서식) 사용 |
+| `.xlsx` — 프로젝트 FD 템플릿 또는 기존 FD 산출물 | **서식 시그니처의 원천**. 없으면 스킬에 든 기본 템플릿(`assets/FD_Template_ProgramSpec.xlsx`) 사용 |
 | `기획요구사항_*.md` — 이 스킬이 제공한 양식의 작성본 | **구조화된 기획 텍스트 원천**. `plan-guide.md`의 절↔추출 항목 매핑으로 해석 (6·7절의 답도 실측 재검사) |
 | 이미지/스크린샷 | 화면·실데이터 증빙으로 취급 |
 | `*_시안.html` — sapgui-mockup 화면 시안 | **화면 그림의 원천**. Quartz 테마로 캡처해 3·4장에 그림으로 넣는다 (`fd-funcspec.md` §7.1) |
@@ -83,7 +83,7 @@ Step 2(실데이터 검증)에서 `GetSqlQuery`를 사용할 때의 필수 규�
 |---|--------|----------|-----------------------------|
 | 1 | 대상 유형 | 산출 대상 오브젝트 유형은? | 기획 텍스트에서 추론된 유형을 첫 옵션 "(Recommended)" · RFC Function · Report · 기타 |
 | 2 | 오브젝트명 | 오브젝트명·개발번호가 정해져 있습니까? | 미정 — TBD로 작성 (Recommended) · 정해짐 — Other로 입력 |
-| 3 | 템플릿 | 프로젝트 FD 템플릿(xlsx)이 있습니까? | 기본 템플릿 사용: .mzc-sap/templates/FD_Template_ProgramSpec_*.xlsx (Recommended) · 다른 파일 — Other로 경로 |
+| 3 | 템플릿 | 프로젝트 FD 템플릿(xlsx)이 있습니까? | 기본 템플릿 사용: 프로젝트의 .mzc-sap/templates/FD_Template_ProgramSpec*.xlsx, 없으면 스킬의 assets 에서 복사 (Recommended) · 다른 파일 — Other로 경로 |
 | 4 | 검증 서버 | 실데이터 검증 대상 서버는? | 현재 활성 프로파일 (Recommended) · 다른 프로파일 — Other |
 
 **업무 확정 질문은 opener가 아니라 Step 3에서** — 텍스트 분석·실측을 마친 뒤 (a)/(b) 형식으로 묶어서 묻는다(계약 3).
@@ -98,9 +98,7 @@ Step 2(실데이터 검증)에서 `GetSqlQuery`를 사용할 때의 필수 규�
 
 **서식의 기준은 스켈레톤이다.** 색·서체·도우미 함수(SAP GUI Quartz 테마 계열)가 `fd-skeleton.py` 에 모두 들어 있으므로 복사해 내용만 채운다. 선택화면·결과 화면·팝업은 `/mzc-sap:sapgui-mockup` 시안에서 뽑은 그림으로 넣고 셀로 그리지 않는다 (`fd-funcspec.md` §5, §7).
 
-Worked example:
-- 새 서식 (Report, 화면 그림 포함): `C:\uju\sap\SEQ\.mzc-sap\specs\_td\build_fd_VAS_COST_TRANSFER.py` + 같은 폴더의 `img_VAS_COST_TRANSFER\`
-- 문체·상세도 (Function. 옛 서식이므로 색과 화면 목업은 따르지 않는다): `C:\uju\sap\SED\.mzc-sap\specs\_td\build_fd_ZMM_GET_FIRST_SALE_COST.py`, 산출물 `C:\uju\sap\SEQ\first_sale_cost\(SAP 모듈 MM)_TBD_Program Spec_ZMM_GET_FIRST_SALE_COST - First Sale 매입금액 산출_V1.0.xlsx`
+**템플릿은 프로젝트의 `.mzc-sap/templates/` 에서 읽는다.** 그 폴더에 `FD_Template_ProgramSpec*.xlsx` 가 없으면 이 스킬 폴더의 [`assets/FD_Template_ProgramSpec.xlsx`](assets/FD_Template_ProgramSpec.xlsx)(서식만 든 기본 템플릿)를 복사해 둔다. 빌더는 자기 위치 기준 `../../templates/` 를 찾으므로 `TPL` 에 절대 경로를 적지 않는다. 프로젝트 서식이 따로 있으면 같은 폴더에 `FD_Template_ProgramSpec_<이름>.xlsx` 로 두며 기본 템플릿보다 먼저 쓰인다.
 
 Requires local Python 3 + openpyxl. 화면 그림을 뽑을 때는 Pillow 와 Chrome(또는 Edge)도 필요하다. **문서 수정은 항상 빌더 스크립트를 고쳐 재생성** — Excel 직접 편집 금지(사용자 수동 편집분이 있으면 빌더에 역반영 후 재생성).
 </Spec_Templates>
