@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "mzc-sap",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "owner": {
     "name": "Would-you-sap"
   },
@@ -9,7 +9,7 @@
     {
       "name": "mzc-sap",
       "source": "./",
-      "version": "0.17.0",
+      "version": "0.18.0",
       "category": "development",
       "tags": [
         "sap",

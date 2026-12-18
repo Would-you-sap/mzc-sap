@@ -147,8 +147,10 @@ ENDFORM.
 FORM show_grid.
   DATA lt_fieldcat TYPE lvc_t_fcat.
 
+  " 열 너비는 내용에 맞춘다. 'X' 는 처음 한 번만 맞춰서 새로 고친 뒤 더 긴 값이
+  " 들어오면 잘린다. 'A' 는 새로 고칠 때마다 다시 맞춘다
   DATA(ls_layout) = VALUE lvc_s_layo( sel_mode   = gc_sel_mode
-                                      cwidth_opt = abap_true
+                                      cwidth_opt = gc_cwidth_always
                                       zebra      = abap_true ).
   DATA(ls_variant) = VALUE disvariant( report = sy-repid ).
   DATA(lt_exclude) = VALUE ui_functions( ( cl_gui_alv_grid=>mc_fc_graph )

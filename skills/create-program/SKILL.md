@@ -1,6 +1,6 @@
 ---
 name: mzc-sap:create-program
-description: Create ABAP programs (Report/CRUD/ALV/Batch) with Main+Include structure, OOP or Procedural, and full agent-driven coding/QA pipeline. ALV query reports start from a system-verified local-class template (template path) instead of the full pipeline
+description: Create ABAP programs (Report/CRUD/ALV/Batch) with Main+Include structure, OOP or Procedural, and full agent-driven coding/QA pipeline. ALV query reports, editable ALV reports and function modules / RFCs start from system-verified templates (template path) instead of the full pipeline
 level: 4
 ---
 
@@ -24,6 +24,7 @@ mzc-sap:create-program is the flagship skill for creating new ABAP programs. It 
 - A new ABAP executable program (REPORT) needs to be created from scratch
 - Program requires the Main+Include wrapping convention
 - ALV display is needed (full CL_GUI_ALV_GRID or simple SALV popup)
+- A function module or a remote-enabled function module (RFC) with its logic class is needed (template path, `templates/function_rfc/`)
 </Use_When>
 
 <Do_Not_Use_When>
@@ -34,12 +35,12 @@ mzc-sap:create-program is the flagship skill for creating new ABAP programs. It 
 </Do_Not_Use_When>
 
 <Template_First>
-**Check this BEFORE the preflight, the interview, or any other phase.** When the requested program type has a verified template listed in [`templates/README.md`](templates/README.md) and the target system is S/4HANA On-Premise or Private Cloud with classical Dynpro available, follow **[`template-path.md`](template-path.md)** instead of the Phase 0–8 pipeline.
+**Check this BEFORE the preflight, the interview, or any other phase.** When the requested program type has a verified template listed in [`templates/README.md`](templates/README.md) and the target system is S/4HANA On-Premise or Private Cloud (the report templates also need classical Dynpro), follow **[`template-path.md`](template-path.md)** instead of the Phase 0–8 pipeline.
 
-- Verified today: **ALV query report** (selection screen, then `cl_gui_alv_grid` on screen 0100). Sources: [`templates/alv_report/`](templates/alv_report/README.md), three local classes plus ABAP Unit tests, verified on S/4HANA 2023.
+- Verified today, all on S/4HANA 2023: **ALV query report** (selection screen, then `cl_gui_alv_grid` on screen 0100) in [`templates/alv_report/`](templates/alv_report/README.md); **editable ALV with save** (display/change toggle, table lock, input checks, insert/update/delete decided by comparing with the rows read) in [`templates/alv_edit/`](templates/alv_edit/README.md); **function module / RFC** (remote-enabled function modules that delegate in one statement to a global class, table types instead of TABLES, `BAPIRET2_T` results) in [`templates/function_rfc/`](templates/function_rfc/README.md). Each folder ships ABAP Unit tests, and its README lists what was verified and what was not.
 - On the template path the interview gates, the spec-approval gate, the execution-mode gate and the Phase 6 buckets do NOT run. Where the template differs from `common/oop-pattern.md`, `common/include-structure.md`, `common/text-element-rule.md` or `common/oop-sample/`, the template wins. The Critical Rules in `CLAUDE.md` still apply.
-- Any other type (CRUD or editable ALV, batch, interface, module pool), ECC, and S/4HANA Cloud Public continue with the pipeline below.
-- If the user explicitly asks for the full pipeline (interview and spec), run it and hand `templates/alv_report/` to the executor and the reviewer as the mandatory skeleton in place of `common/oop-sample/`.
+- Any other type (batch, file upload, module pool, user exit), ECC, and S/4HANA Cloud Public continue with the pipeline below.
+- If the user explicitly asks for the full pipeline (interview and spec), run it and hand the matching template folder to the executor and the reviewer as the mandatory skeleton in place of `common/oop-sample/`.
 </Template_First>
 
 <Shared_Conventions>

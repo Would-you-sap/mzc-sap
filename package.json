@@ -1,6 +1,6 @@
 {
   "name": "mzc-sap",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "MZC-SAP — Claude Code plugin for SAP On-Premise S/4HANA development",
   "type": "module",
   "main": "dist/index.js",

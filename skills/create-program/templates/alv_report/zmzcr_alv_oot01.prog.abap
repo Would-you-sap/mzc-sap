@@ -17,6 +17,7 @@ CONSTANTS:
   gc_header_height  TYPE i                   VALUE 7,       " 머리글 영역 높이(%)
   gc_sel_mode       TYPE lvc_s_layo-sel_mode VALUE 'A',     " 행·열 선택, 선택 버튼 표시
   gc_variant_save   TYPE c LENGTH 1          VALUE 'A',     " 레이아웃 저장: 사용자용·공용 모두
+  gc_cwidth_always  TYPE lvc_s_layo-cwidth_opt VALUE 'A',   " 열 너비: 새로 고칠 때마다 내용에 맞춘다
   gc_actvt_display  TYPE activ_auth          VALUE '03',    " 권한 액티비티: 조회
   gc_tcode_material TYPE sy-tcode            VALUE 'MM03',  " 자재 조회
 

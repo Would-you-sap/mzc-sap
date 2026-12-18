@@ -3,6 +3,37 @@
 All notable changes to **MZC-SAP** will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [0.18.0] — 2026-12-18
+
+### Added — create-program: 수정·저장 가능한 ALV 템플릿과 함수·RFC 템플릿
+
+템플릿 경로가 다루는 유형이 셋으로 늘었다. 새 템플릿 둘은 S/4HANA 2023 의 로컬 패키지에서 만들어 검증했다.
+
+- **`skills/create-program/templates/alv_edit/`**: 수정·저장 가능한 ALV `ZMZCR_ALV_ED`. 조회 템플릿과 같은 클래스 세 개
+  구성에 조회·변경 모드 전환, 테이블 잠금, 입력 점검, 저장을 더했다. 읽은 상태와 화면의 줄을 비교해 추가, 변경, 삭제를
+  가르므로 줄마다 상태 표시를 두지 않는다. 단위 테스트 11개, 예제 테이블 `ZMZCT_MATMEMO` 의 정의, 화면·GUI 상태·텍스트 풀과
+  시험용 자료를 만드는 `ZMZCR_ALV_EDGEN` 을 함께 넣었다.
+- **`skills/create-program/templates/function_rfc/`**: 원격 호출 가능 함수 모듈 두 개(읽기, 저장)와 전역 클래스
+  `ZCL_MZC_MATMEMO`. 함수 모듈은 클래스를 부르는 한 문장이고 권한, 잠금, 입력 점검, 저장, 메시지는 클래스에 있다. 표 형태의
+  자료는 테이블 타입으로 주고받고 결과는 `BAPIRET2_T` 로 돌려준다. 단위 테스트 14개, 호출 예제 `ZMZCR_RFC_CALL`, 도구로 만들
+  수 없는 테이블 타입·원격 호출 속성·클래스 텍스트 풀을 만드는 `ZMZCR_RFC_GEN` 을 함께 넣었다.
+- **`skills/create-program/template-path.md`**, **`templates/README.md`**, **`SKILL.md`** 의 `<Template_First>`: 대상 유형에
+  두 템플릿을 더하고 유형별로 확인할 것, 소스 규칙, 올리는 순서, 검증 방법을 나눠 적었다.
+
+### Changed — create-program: 조회 템플릿의 열 너비와 검증 범위
+
+- `alv_report`, `alv_report_form` 의 레이아웃 값을 `cwidth_opt = 'X'` 에서 `'A'` 로 바꿨다. `'X'` 는 처음 한 번만 열 너비를
+  내용에 맞춰서 새로 고친 뒤 더 긴 값이 들어오면 잘린다. `'A'` 는 새로 고칠 때마다 다시 맞춘다.
+- `alv_report` 에서 "확인 전"이던 화면 조작(핫스폿 이동, 두 번 누르기 팝업, 툴바 버튼, 새로 고침, 뒤로 가기), 한국어 로그온의
+  텍스트, 백그라운드 작업을 SAP GUI 에서 확인한 것으로 고쳤다. FORM 참고판의 화면은 여전히 확인 전이다.
+
+검증: 수정·저장 템플릿은 활성화 대조, ATC `S4HANA_READINESS_2023` 지적 0건, 단위 테스트 11개, GUI 없는 실행을 통과했고
+SAP GUI 에서 선택 화면, 조회·변경 모드 전환, 값을 고쳐 저장하는 것까지 확인했다. 다른 세션과의 잠금, 줄 추가와 삭제, 오류
+목록, 확인 팝업을 포함한 화면 조작 12가지와 한국어 로그온의 텍스트, 백그라운드 작업은 확인하지 못했다. 함수·RFC 템플릿은
+활성화 대조, 단위 테스트 14개, 목적지 `NONE` 으로 실제로 부른 왕복 7건을 통과했다. 준비도 ATC 는 클래스와 프로그램이 0건이고
+함수 그룹에는 확인 주석으로 끌 수 없는 알림 3건(RFC 파라미터에 있는 자재 번호의 길이)이 남는다. 다른 시스템에서의 호출,
+권한 없는 사용자, 한국어 로그온의 메시지, 많은 건수는 확인하지 못했다.
+
 ## [0.17.0] — 2026-12-18
 
 ### Added — create-program: 검증된 템플릿에서 시작하는 경로
