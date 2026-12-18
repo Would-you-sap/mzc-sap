@@ -28,9 +28,13 @@
 Claude Code セッション内で:
 
 ```
-/plugin marketplace add Would-you-sap/mzc-sap
+/plugin marketplace add https://github.com/Would-you-sap/mzc-sap.git
 /plugin install mzc-sap
 ```
+
+> リポジトリは非公開です。先にこの PC で GitHub にサインインし（`gh auth login`、または Git が初回接続時に表示するサインイン画面）、上の HTTPS アドレスを使ってください。`owner/repo` の短縮形は SSH でクローンするため、GitHub の SSH キーがない PC では失敗します。
+>
+> Windows でクローンが `Filename too long` で止まる場合は、`git config --global core.longpaths true` を実行してからマーケットプレイスを追加し直してください。
 
 更新:
 

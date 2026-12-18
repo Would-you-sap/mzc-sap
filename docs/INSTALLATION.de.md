@@ -28,9 +28,13 @@
 Innerhalb einer Claude-Code-Sitzung:
 
 ```
-/plugin marketplace add Would-you-sap/mzc-sap
+/plugin marketplace add https://github.com/Would-you-sap/mzc-sap.git
 /plugin install mzc-sap
 ```
+
+> Das Repository ist privat. Melden Sie sich auf diesem PC zuerst bei GitHub an (`gh auth login` oder das Anmeldefenster, das Git beim ersten Zugriff zeigt) und verwenden Sie die HTTPS-Adresse oben. Die Kurzform `owner/repo` klont über SSH und schlägt auf einem PC ohne GitHub-SSH-Schlüssel fehl.
+>
+> Bricht das Klonen unter Windows mit `Filename too long` ab, führen Sie `git config --global core.longpaths true` aus und fügen Sie den Marketplace erneut hinzu.
 
 Für spätere Updates:
 

@@ -28,9 +28,13 @@
 Claude Code 세션 안에서:
 
 ```
-/plugin marketplace add Would-you-sap/mzc-sap
+/plugin marketplace add https://github.com/Would-you-sap/mzc-sap.git
 /plugin install mzc-sap
 ```
+
+> 비공개 저장소이므로 먼저 이 PC에서 GitHub에 로그인한다(`gh auth login`, 또는 Git이 처음 접속할 때 띄우는 로그인 창). 주소는 위의 HTTPS 형식을 쓴다. `owner/repo` 로 줄여 쓰면 SSH로 받으려 하므로 GitHub SSH 키가 없는 PC에서는 실패한다.
+>
+> Windows에서 받는 도중 `Filename too long` 오류로 멈추면 `git config --global core.longpaths true` 를 실행한 뒤 마켓플레이스를 다시 추가한다.
 
 업데이트:
 
