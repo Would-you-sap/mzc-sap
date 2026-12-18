@@ -14,7 +14,7 @@ SAP ABAP 개발을 돕는 Claude Code 플러그인이다. 스킬 24개와 에이
 |---|---|
 | `/mzc-sap:setup` | 처음 설정. SAP 접속 프로파일, MCP 서버, 훅 |
 | `/mzc-sap:check` | 플러그인, MCP 서버, SAP 접속 점검 |
-| `/mzc-sap:create-program` | ABAP 프로그램 작성 (Main + Include, ALV, 화면) |
+| `/mzc-sap:create-program` | ABAP 프로그램 작성 (Main + Include, ALV, 화면). ALV 조회 리포트는 시스템에서 검증한 템플릿에서 시작 |
 | `/mzc-sap:analyze-code` | ABAP 코드 분석 (Clean ABAP, 성능, 보안) |
 | `/mzc-sap:analyze-symptom` | 운영 오류와 덤프의 원인 분석 |
 | `/mzc-sap:program-to-spec` | 프로그램을 설계서(Excel)로 정리 |

@@ -1,6 +1,6 @@
 ---
 name: mzc-sap:create-program
-description: Create ABAP programs (Report/CRUD/ALV/Batch) with Main+Include structure, OOP or Procedural, and full agent-driven coding/QA pipeline
+description: Create ABAP programs (Report/CRUD/ALV/Batch) with Main+Include structure, OOP or Procedural, and full agent-driven coding/QA pipeline. ALV query reports start from a system-verified local-class template (template path) instead of the full pipeline
 level: 4
 ---
 
@@ -32,6 +32,15 @@ mzc-sap:create-program is the flagship skill for creating new ABAP programs. It 
 - Creating a RAP business object / OData service — use `/mzc-sap:create-object` (with service binding + behavior definition) or `/mzc-sap:team` for multi-object orchestration
 - User wants only scaffolding without coding — use `/mzc-sap:create-object` with type=program
 </Do_Not_Use_When>
+
+<Template_First>
+**Check this BEFORE the preflight, the interview, or any other phase.** When the requested program type has a verified template listed in [`templates/README.md`](templates/README.md) and the target system is S/4HANA On-Premise or Private Cloud with classical Dynpro available, follow **[`template-path.md`](template-path.md)** instead of the Phase 0–8 pipeline.
+
+- Verified today: **ALV query report** (selection screen, then `cl_gui_alv_grid` on screen 0100). Sources: [`templates/alv_report/`](templates/alv_report/README.md), three local classes plus ABAP Unit tests, verified on S/4HANA 2023.
+- On the template path the interview gates, the spec-approval gate, the execution-mode gate and the Phase 6 buckets do NOT run. Where the template differs from `common/oop-pattern.md`, `common/include-structure.md`, `common/text-element-rule.md` or `common/oop-sample/`, the template wins. The Critical Rules in `CLAUDE.md` still apply.
+- Any other type (CRUD or editable ALV, batch, interface, module pool), ECC, and S/4HANA Cloud Public continue with the pipeline below.
+- If the user explicitly asks for the full pipeline (interview and spec), run it and hand `templates/alv_report/` to the executor and the reviewer as the mandatory skeleton in place of `common/oop-sample/`.
+</Template_First>
 
 <Shared_Conventions>
 The following rules are **shared across mzc-sap skills** and live in `mzc-sap/common/`. Load and apply them during the relevant phases of this skill:

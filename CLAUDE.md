@@ -47,7 +47,7 @@ Enforcement: L1 agent instructions → L2 this file → L3 `PreToolUse` hook (`s
 
 ### Skills (`/mzc-sap:` prefix)
 - `/mzc-sap:setup` — Initial plugin setup + SPRO config generation (auto-invokes `trust-session`)
-- `/mzc-sap:create-program` — Full ABAP program pipeline (Phase 0–8) with execution-mode gate (auto/manual/hybrid) and parallel Phase 4/6; auto-invokes `trust-session` at Phase 1
+- `/mzc-sap:create-program` — Full ABAP program pipeline (Phase 0–8) with execution-mode gate (auto/manual/hybrid) and parallel Phase 4/6; auto-invokes `trust-session` at Phase 1; ALV query reports take the template path (`skills/create-program/template-path.md`) and start from the system-verified sources under `skills/create-program/templates/`
 - `/mzc-sap:create-object` — Single ABAP object creation (auto-invokes `trust-session`)
 - `/mzc-sap:program-to-spec` — Reverse-engineer a program into a spec artifact
 - `/mzc-sap:function-to-spec` — Reverse-engineer a Function Module into an As-Built Technical Design spec (auto-includes an interface chapter when RFC / external-integration usage is detected)

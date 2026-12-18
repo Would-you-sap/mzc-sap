@@ -3,6 +3,32 @@
 All notable changes to **MZC-SAP** will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [0.17.0] — 2026-12-18
+
+### Added — create-program: 검증된 템플릿에서 시작하는 경로
+
+ALV 조회 리포트는 인터뷰와 스펙 단계를 거치지 않고 시스템에서 검증한 뼈대 소스에서 시작한다. 구조는 템플릿에서 가져오고 이름과
+조회 로직만 바꾼다.
+
+- **`skills/create-program/template-path.md`**: 템플릿 경로의 절차. 확인할 항목, 소스 작성 규칙, MCP 로 올리는 순서,
+  화면·GUI 상태·텍스트를 만드는 세 가지 방법, 검증 표(활성화 대조, 준비도 ATC, 단위 테스트, GUI 없는 실행)를 담았다.
+- **`skills/create-program/templates/alv_report/`**: 기본 템플릿 `ZMZCR_ALV_OO`. 로컬 클래스 세 개(`lcl_data` 조회,
+  `lcl_view` 화면, `lcl_app` 흐름)로 나눴고 전역 변수는 세 개다. PBO·PAI 모듈은 메서드 호출 한 줄이고 조회 클래스에 단위
+  테스트 6개가 붙어 있다. 화면 0100, GUI 상태, 텍스트 풀을 만드는 `ZMZCR_ALV_GEN` 을 함께 넣었다.
+- **`skills/create-program/templates/alv_report_form/`**: 같은 기능을 FORM 으로 짠 참고판 `ZMZCR_ALV`. 기존 프로그램을
+  읽거나 고칠 때 본다.
+- **`skills/create-program/templates/tools/zmzcr_worklist_fix.prog.abap`**: 저장한 비활성 버전이 비활성 오브젝트 목록에
+  등록되지 않아 활성화가 메시지 없이 실패할 때 쓰는 복구 프로그램.
+- **`skills/create-program/SKILL.md`**: `<Template_First>` 를 넣어 템플릿이 있는 유형은 Phase 0–8 보다 먼저 템플릿 경로로
+  보낸다. 템플릿이 없는 유형은 기존 절차 그대로다.
+
+검증: S/4HANA 2023 의 로컬 패키지에서 프로그램과 인클루드 7개를 활성화하고 `REPOSRC`, `DWINACTIV` 로 대조했다.
+ATC `S4HANA_READINESS_2023` 지적 0건, 단위 테스트 6개 통과(기대값을 일부러 틀리게 넣어 실패가 잡히는 것도 확인), GUI 없는
+실행 정상 종료, SAP GUI 에서 선택 화면과 그리드 표시를 확인했다. 핫스폿 이동, 팝업, 새로 고침 같은 화면 조작과 백그라운드
+작업은 확인하지 못했다.
+
+수정·저장 가능한 ALV 템플릿은 준비 중이라 이번 판에 넣지 않았다.
+
 ## [0.16.2] — 2026-12-18
 
 ### Changed — 스킬 이름 `sap-doctor` 를 `check` 로
