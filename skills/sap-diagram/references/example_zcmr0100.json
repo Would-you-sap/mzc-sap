@@ -1,0 +1,49 @@
+{
+  "pool": "ZCMR0100 - 임가공 공임",
+  "font": 13,
+  "task": {"w": 118, "h": 56},
+  "gap": {"x": 34, "y": 20},
+  "lanes": [
+    {"id": "buyer", "name": "바이어", "sub": "고객"},
+    {"id": "hq", "name": "본사", "sub": "서울, SAP"},
+    {"id": "plant", "name": "생산 법인", "sub": "베트남 등, 가공업체"}
+  ],
+  "phases": ["커밋먼트 확정", "생산오더·공임 발주", "바이어 PO 접수", "법인 생산·선적·청구", "송장 검증·지급"],
+  "nodes": [
+    {"id": "season", "lane": "buyer", "col": 0, "type": "start", "label": "시즌 오더 물량 확정"},
+    {"id": "bpo", "lane": "buyer", "col": 2, "type": "task", "label": "바이어 PO 발송", "sub": "정식 주문서(수량·납기)"},
+    {"id": "so", "lane": "hq", "col": 0, "no": 1, "type": "task", "label": "커밋먼트 SO (ZCMT)", "sub": "SD 계약. 물량과 사전원가", "icon": "user"},
+    {"id": "prod", "lane": "hq", "col": 1, "no": 2, "type": "task", "label": "본사 생산오더 (PP)", "sub": "베리언트별 작업 지시", "icon": "user"},
+    {"id": "po", "lane": "hq", "col": 1, "row": 1, "no": 3, "type": "task", "label": "본사 PO (MM, 공임)", "sub": "법인에 항목별 단가로 발주", "icon": "user"},
+    {"id": "cpo", "lane": "hq", "col": 2, "no": 4, "type": "task", "label": "CPO (ZSOH·ZSCH)", "sub": "바이어 PO 를 SAP 에 등록", "icon": "user"},
+    {"id": "miro", "lane": "hq", "col": 4, "row": 1, "type": "task", "label": "송장 검증 (MIRO)", "sub": "FX팀 입력, 참조에 CPO 번호", "icon": "user"},
+    {"id": "pay", "lane": "hq", "col": 4, "type": "task", "label": "지급 실행 (F110)", "sub": "송금, 반제", "icon": "user"},
+    {"id": "ship", "lane": "plant", "col": 3, "type": "task", "label": "생산·선적", "sub": "CPO 납기에 맞춰 출하"},
+    {"id": "inv", "lane": "plant", "col": 4, "type": "task", "label": "청구서 발행", "sub": "만든 수량 × PO 단가"}
+  ],
+  "edges": [
+    {"from": "season", "to": "so", "label": "약속"},
+    {"from": "so", "to": "prod"},
+    {"from": "prod", "to": "po"},
+    {"from": "bpo", "to": "cpo", "label": "주문"},
+    {"from": "so", "to": "cpo", "type": "msg", "label": "커밋먼트를 참조", "exit": "t", "enter": "t", "lift": 12, "exit_off": 36, "enter_off": -36},
+    {"from": "po", "to": "ship", "route": "vh", "label": "발주한 일"},
+    {"from": "ship", "to": "inv"},
+    {"from": "inv", "to": "miro"},
+    {"from": "miro", "to": "pay"},
+    {"from": "miro", "to": "po", "type": "msg", "label": "PO 품목을 참조"},
+    {"from": "miro", "to": "cpo", "type": "msg", "label": "CPO 번호로 연결", "exit": "l", "enter": "r", "jog": 0.25}
+  ],
+  "bands": [
+    {"col": 0, "span": 2, "row": 0, "title": "탭1 연결 현황", "sub": "① → ② → PR → ③ 본사 서류가 빠짐없이 이어졌나"},
+    {"col": 2, "span": 2, "row": 0, "title": "탭3 공임 지급 예정", "sub": "미출하 ④ CPO 수량 × ③ PO 단가 = 지급 예정액"},
+    {"col": 1, "span": 2, "row": 1, "title": "탭2 CM 원가 대조", "sub": "③ PO 단가 = 판매오더 단가 = ① 사전원가인가"},
+    {"col": 3, "span": 2, "row": 1, "title": "탭4 송장 기반 지급", "sub": "송장을 ③ PO·④ CPO 로 되짚어 항목별 금액·지급 확인"}
+  ],
+  "legend": [
+    {"kind": "box", "tone": "blue", "text": "SAP 문서·활동"},
+    {"kind": "box", "tone": "yellow", "text": "리포트 탭이 보는 범위"},
+    {"kind": "line", "type": "seq", "text": "생기는 순서"},
+    {"kind": "line", "type": "msg", "text": "참조·번호로 연결"}
+  ]
+}

@@ -1,0 +1,40 @@
+import type { IAbapConnection, IAdtResponse, ILogger } from '@mzc-sap/mcp-abap-adt-interfaces';
+import type { IAdtClientOptions } from '../clients/AdtClient';
+import { BatchRecordingConnection } from './BatchRecordingConnection';
+export declare class AdtClientBatch {
+    private recorder;
+    private innerClient;
+    private realConnection;
+    constructor(connection: IAbapConnection, logger?: ILogger, options?: IAdtClientOptions);
+    getClass(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IClassConfig, import("..").IClassState>;
+    getProgram(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IProgramConfig, import("..").IProgramState>;
+    getInterface(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IInterfaceConfig, import("..").IInterfaceState>;
+    getDomain(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IDomainConfig, import("..").IDomainState>;
+    getDataElement(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IDataElementConfig, import("..").IDataElementState>;
+    getStructure(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IStructureConfig, import("..").IStructureState>;
+    getTable(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ITableConfig, import("..").ITableState>;
+    getTableType(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ITableTypeConfig, import("..").ITableTypeState>;
+    getView(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IViewConfig, import("..").IViewState>;
+    getFunctionGroup(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IFunctionGroupConfig, import("..").IFunctionGroupState>;
+    getFunctionModule(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IFunctionModuleConfig, import("..").IFunctionModuleState>;
+    getPackage(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IPackageConfig, import("..").IPackageState>;
+    getServiceDefinition(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IServiceDefinitionConfig, import("..").IServiceDefinitionState>;
+    getServiceBinding(): import("..").IAdtServiceBinding;
+    getService(): import("..").IAdtServiceBinding;
+    getBehaviorDefinition(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IBehaviorDefinitionConfig, import("..").IBehaviorDefinitionState>;
+    getBehaviorImplementation(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IBehaviorImplementationConfig, import("..").IBehaviorImplementationState>;
+    getMetadataExtension(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IMetadataExtensionConfig, import("..").IMetadataExtensionState>;
+    getEnhancement(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IEnhancementConfig, import("..").IEnhancementState>;
+    getUnitTest(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").IUnitTestConfig, import("..").IUnitTestState>;
+    getCdsUnitTest(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ICdsUnitTestConfig, import("..").ICdsUnitTestState>;
+    getRequest(): import("../core/transport").AdtRequest;
+    getUtils(): import("../core/shared").AdtUtils;
+    getLocalTestClass(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ILocalTestClassConfig, import("..").IClassState>;
+    getLocalTypes(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ILocalTypesConfig, import("..").IClassState>;
+    getLocalDefinitions(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ILocalDefinitionsConfig, import("..").IClassState>;
+    getLocalMacros(): import("@mzc-sap/mcp-abap-adt-interfaces").IAdtObject<import("..").ILocalMacrosConfig, import("..").IClassState>;
+    batchExecute(): Promise<IAdtResponse[]>;
+    reset(): void;
+    getRecorder(): BatchRecordingConnection;
+}
+//# sourceMappingURL=AdtClientBatch.d.ts.map

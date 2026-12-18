@@ -1,0 +1,91 @@
+# sap-doctor Diagnostic Checks
+
+Detailed diagnostic checklist for `mzc-sap:sap-doctor`. Referenced from `SKILL.md` → `<Diagnostic_Checks>`.
+
+Run all checks in order. Report PASS / FAIL / WARN for each.
+
+**Layer 1 - Plugin Health**
+- [ ] MZC-SAP plugin directory exists and is readable
+- [ ] Read **plugin version** from `<plugin>/.claude-plugin/plugin.json` → `version`; display as `MZC-SAP plugin vX.Y.Z`
+- [ ] Compare cache vs marketplace `plugin.json` versions. If mismatch, surface the drift and advise `/reload-plugins` + Claude Code restart (same signal Layer 2 emits — keep both so Layer 1 catches it even when MCP is offline)
+- [ ] Skill files present in `skills/` directory (expected skill list from marketplace `plugin.json` manifest)
+- [ ] System config exists for the **active profile**: resolve the alias from the project's `.mzc-sap/active-profile.txt`, then check `~/.mzc-sap/profiles/<alias>/config.json` for `sapVersion`, `abapRelease`, `industry` keys. Legacy fallback (pre-multi-profile installs): project-local `.mzc-sap/config.json`. WARN only when **neither** location has the keys.
+
+**Layer 2 - MCP Server**
+- [ ] `plugin:mzc-sap:sap` appears in Claude Code MCP server list
+- [ ] MCP server process is running (check via tool availability)
+- [ ] At least one MCP tool (`GetSession`) responds without error
+- [ ] **Vendor launcher exists** at `<cache>/vendor/abap-mcp-adt/dist/server/launcher.js`
+      (missing launcher = MCP shows green but tool calls fail)
+- [ ] **Vendor pin matches expected SHA**: run `node "<plugin>/scripts/build-mcp-server.mjs" --check`
+      and interpret its exit code:
+      - **exit 0** + stdout "pinned to <SHA> ✓" → PASS
+      - **exit 0** + stderr "pin cannot be verified" (`.git` stripped during packaging) → WARN — note that vendor cryptographic verification is unavailable for this cache install; suggest `/mzc-sap:setup mcp` after the next mzc-sap update to replace cache vendor with a verifiable clone
+      - **exit 1** → FAIL — vendor not installed; advise `node scripts/build-mcp-server.mjs`
+      - **exit 2** → FAIL — pin drift (current HEAD ≠ pinned SHA); advise `node scripts/build-mcp-server.mjs --update`
+- [ ] **No plugin version drift**: cache `.claude-plugin/plugin.json` version matches
+      marketplace `.claude-plugin/plugin.json` version. If mismatch, advise user to run
+      `/reload-plugins` or restart Claude Code. The bridge also prints a warning to
+      stderr on every MCP start when drift is detected.
+- [ ] Bridge preflight passes: `node "<plugin>/bridge/mcp-server.cjs" --check` exits 0
+      and prints the SAP connection config banner (this is the same preflight the
+      MCP runtime uses). **Run it from the project root** — the preflight resolves
+      `.mzc-sap/active-profile.txt` relative to the current working directory, so
+      running it from any other directory produces a false "Config not found" failure.
+
+**Layer 3 - SAP System Connection**
+- [ ] `GetSession` returns valid system data (system ID, client, user)
+- [ ] `GetInactiveObjects` responds (tests developer authorization)
+- [ ] `ListTransports` responds (tests transport authorization S_TRANSPRT)
+- [ ] `SearchObject` with a simple query responds (tests object repository access)
+- [ ] `GetTableContents` on `T000` responds (tests table access)
+
+**Layer 4 - Server-Side ABAP Objects (optional install)**
+
+> **Gate — strict dependency**: Run this layer ONLY when **Layer 2 (MCP Server) AND Layer 3 (SAP System Connection)** both end in PASS. If either is FAIL, mark Layer 4 as **[SKIP — SAP connection not ready]** and do **not** issue any `SearchObject` / `GetInactiveObjects` call. Rationale: every check here depends on a live MCP + SAP session; an MCP or connectivity failure makes every object appear "missing" and would mislead the user toward re-installing objects that actually exist. Fix connectivity first (Layer 2/3 remediation), then re-run.
+
+These objects are **optional** — installed only by `/mzc-sap:setup` wizard steps 9a and 9b (DEV-tier systems). A system used **connection-only** (standard ADT tools, no server-side install) is a fully supported mode: without them, only MCP Screen/GUI/TextPool ops (9a) and compilation of `/mzc-sap:create-program`-generated ALV code (9b) are unavailable.
+
+> **Severity rule**: if **none** of the 9a+9b objects exist → report **[INFO — connection-only mode]**, not FAIL/WARN, and name the two unavailable feature groups. If objects are **partially** installed, or any installed object is inactive → WARN with the specific object names (a half-install is never intentional).
+
+*9a — MCP ADT utilities (required for Screen/GUI Status/Text Element ops):*
+- [ ] `SearchObject(ZMCP_ADT_UTILS, FUGR)` — function group exists
+- [ ] `SearchObject(ZMCP_ADT_DISPATCH, FUNC)` — dispatcher function module exists and is RFC-enabled
+- [ ] `SearchObject(ZMCP_ADT_TEXTPOOL, FUNC)` — text pool function module exists and is RFC-enabled
+
+*9b — ALV OOP reuse handlers (consumed by `/mzc-sap:create-program` generated code):*
+- [ ] `SearchObject(ZIF_S4SAP_CM, INTF)` — interface exists
+- [ ] `SearchObject(ZCX_S4SAP_EXCP, CLAS)` — exception class exists
+- [ ] `SearchObject(ZCL_S4SAP_CM_OALV, CLAS)` — ALV Grid wrapper exists
+- [ ] `SearchObject(ZCL_S4SAP_CM_OTREE, CLAS)` — ALV Tree wrapper exists
+- [ ] `SearchObject(ZCL_S4SAP_CM_ALV_EVENT, CLAS)` — Grid event handler exists
+- [ ] `SearchObject(ZCL_S4SAP_CM_TREE_EVENT, CLAS)` — Tree event handler exists
+- [ ] `SearchObject(ZCL_S4SAP_CM_ALV, CLAS)` — main container manager exists
+- [ ] `GetInactiveObjects` returns 0 entries for any of the above (every object must be active — created-but-inactive counts as WARN per the severity rule above)
+
+Report counts at the layer level: `9a: 3/3 installed`, `9b: 7/7 installed, 7/7 active` — or `9a: 0/3 · 9b: 0/7 (connection-only mode)` for the INFO case. If any object exists but is inactive, flag as a WARN with the specific object names.
+
+**Layer 5 - Configuration**
+- [ ] SAP host URL is reachable (HTTPS port)
+- [ ] Configured client matches `GetSession` response
+- [ ] Configured username matches `GetSession` response
+
+**Layer 6 - RFC Backend (conditional — branches on `SAP_RFC_BACKEND`)**
+
+Per-backend check lists for `soap` / `native` / `gateway` / `odata` live in **[`diagnostic-checks-rfc.md`](diagnostic-checks-rfc.md)**. Resolve `SAP_RFC_BACKEND` from `sap.env` first (default `soap`), then execute the matching sub-section from that file. Output a one-line banner stating which sub-section was executed.
+
+**Layer 7 - Cache Hygiene**
+
+Each plugin update leaves its previous `~/.claude/plugins/cache/<marketplace>/mzc-sap/<version>/` directory behind — Claude Code does not auto-clean them. Because each version carries its own `vendor/abap-mcp-adt/node_modules/` (500–800 MB), stale cache grows monotonically.
+
+Run `node "<plugin>/scripts/prune-cache.mjs"` (dry-run — no side effects) and parse its output. Interpret:
+
+- **staleCount = 0** → PASS (cache clean)
+- **staleCount > 0 AND totalStaleBytes < 500 MB** → INFO — note count + size but do not escalate
+- **staleCount > 0 AND totalStaleBytes ≥ 500 MB** → WARN — list each stale version + size, surface remediation
+
+Report format: `{count} stale version(s) consuming {size} MB ({version list})`.
+
+Remediation: `node "<plugin>/scripts/prune-cache.mjs" --yes` deletes every stale directory. The script refuses to touch the active version or the marketplace directory, and refuses to delete when the resolved active version has no cache entry, so it is safe to run once the user has seen the dry-run preview. Active-version resolution works for both standard installs (`~/.claude/plugins/marketplaces/mzc-sap`) and local-path marketplaces (falls back to the plugin's own manifest).
+
+Gate: Layer 7 is independent of Layer 2/3 and always runs — cache bloat is orthogonal to connectivity.

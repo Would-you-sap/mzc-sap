@@ -1,0 +1,180 @@
+/* SAP GUI 시안 키트: Signature 테마
+   출처 표기: [XML ID] = SapRm.dll TRADESHOWTHEMEXML 값, [실측] = S4H 화면 스크린샷(200% 배율) 픽셀을 1/2 로 환산한 값.
+   스크린샷 제목 띠 색이 XML 조각 색과 한 줄씩 일치해 TRADESHOW = Signature 로 확정했다 (2026-10-21). */
+
+.sgk[data-theme="signature"] {
+  --sgk-font: "Arial Unicode MS", Arial, "Malgun Gothic", sans-serif;   /* [RM_FONT_LABEL_REGULAR] */
+  --sgk-fs: 13px;                       /* [실측] 대문자 높이 9.5px. XML 은 11px, SAP GUI 글꼴 배율로 커진다 */
+  --sgk-text: #000000;                  /* [RM_LIST_NORMAL_REGULAR_TXT] */
+  --sgk-icon-font: "SAPGUI-icons";      /* [RM_FONT_SAPGUI_SYMBOL_REGULAR] */
+  --sgk-icon-mono: #666666;
+  --sgk-icon-neutral: #666666;          /* 아이콘 대응표 원래 색 */
+  --sgk-screen-bg: #EAF1F6;             /* [실측] = RM_COL_CONTAINER_BACKGROUND_REGULAR */
+  --sgk-win-border: #D6DBE6;            /* [실측] */
+  --sgk-win-min-h: 660px;
+
+  /* 메뉴 막대 */
+  --sgk-menubar-h: 32px;                /* [실측] */
+  --sgk-menubar-bg: linear-gradient(#CED9EA 0, #E7ECF3 2px, #F2F5F9 5px, #FAFBFD 9px, #FFFFFF 14px);  /* [실측] */
+  --sgk-menubar-border: #C3CCD7;        /* [실측] */
+  --sgk-menubar-text: #233866;          /* [RM_COL_MENUBAR_TEXT_REGULAR] */
+  --sgk-menubar-fs: 13px;
+  --sgk-menubar-active-bg: #E5EAF0;     /* [실측] */
+  --sgk-menubar-active-border: #C3CCD7;
+  --sgk-winctl-bg: linear-gradient(#34539D, #2E4C8E);   /* [실측] */
+  --sgk-winctl-glyph: #81AAFF;          /* [실측] */
+
+  /* 시스템 툴바 */
+  --sgk-systb-h: 31px;                  /* [실측] */
+  --sgk-systb-bg: linear-gradient(#F3F6FA 0, #F7F9FC 6px, #FFFFFF 14px);  /* [실측] */
+  --sgk-systb-border: #CCD3DC;          /* [실측] */
+  --sgk-systb-sep: #C7CBD0;
+  --sgk-systb-ic: 18px;
+  --sgk-okcode-border: #98A2B6;         /* [실측] */
+  --sgk-systb-gap-h: 5px;               /* [실측] */
+  --sgk-systb-gap-bg: linear-gradient(#F4F6FA, #EDF1F8);
+  --sgk-systb-gap-border: #D4D9E4;
+
+  /* 제목 띠 */
+  --sgk-title-h: 34px;                  /* [RM_MET_PAGEHEADER_HEIGHT 33 + 테두리] */
+  --sgk-title-bg: linear-gradient(#EAF1F8 0, #D1E0EF 1px, #C8D9E8 3px, #B9CEDF 6px, #B0C8DD 8px, #ADC5DB 10px);  /* [PageHeader/Bord/UB 조각 = 실측] */
+  --sgk-title-border: #9CAFC3;          /* [PageHeader/Bord] */
+  --sgk-title-text: #000000;            /* [RM_COL_PAGEHEADER_TEXT_REGULAR] */
+  --sgk-title-sub: #233866;
+  --sgk-title-font: italic 700 18px "Arial Unicode MS", Arial, "Malgun Gothic", sans-serif;  /* [RM_FONT_PAGEHEADER_HEADER1, 크기는 실측] */
+  --sgk-title-pad: 0 0 0 15px;          /* [RM_MET_PAGEHEADER_TITLETEXT_PADDING_LEFT] */
+
+  /* 애플리케이션 툴바 */
+  --sgk-apptb-h: 31px;                  /* [실측] */
+  --sgk-apptb-bg: #CFDDE8;              /* [실측] */
+  --sgk-apptb-border: #CFDDE8;
+  --sgk-apptb-text: #000000;
+  --sgk-apptb-gap: 6px;
+  --sgk-apptb-padx: 6px;
+  --sgk-tbbtn-h: 22px;
+  --sgk-tbbtn-padx: 3px;
+  --sgk-tbbtn-radius: 2px;
+  --sgk-tbbtn-text: #000000;
+  --sgk-tbbtn-hover-bg: #FFE07F;        /* [PButton/Bgnd/H] */
+  --sgk-tbbtn-hover-border: #E5C35E;
+
+  /* 본문, 선택화면 블록 */
+  --sgk-content-pad: 8px 6px;           /* [실측] */
+  --sgk-block-cols: 122;                /* [실측] 블록 폭 891px = 122칸 */
+  --sgk-block-inner: 1.7;               /* [실측] 블록 안쪽 여백 (칸) */
+  --sgk-label-shift: -5px;              /* [실측] 레이블 밑줄은 입력 위치보다 0.7칸 앞에서 시작 */
+  --sgk-label-pad: 0 0 0 5px;
+  --sgk-block-bg: #DEEBF4;              /* [실측] */
+  --sgk-block-border: #DEEBF4;          /* [실측] 테두리 없음 */
+  --sgk-block-radius: 0;
+  --sgk-block-head-h: 17px;             /* [실측] */
+  --sgk-block-head-bg: linear-gradient(#DCE8F3 0, #C6DAEC 4px, #C1D7EA 100%);  /* [실측] */
+  --sgk-block-head-border: #C1D7EA;
+  --sgk-block-head-text: #000000;
+  --sgk-block-head-weight: normal;
+  --sgk-block-head-fs: 13px;
+  --sgk-block-pad: 4px 0 8px;
+  --sgk-cw: 7.3px;                      /* [실측] 다이나프로 1칸 */
+  --sgk-rh: 22px;                       /* [실측] 행 간격 */
+
+  /* 레이블, 입력필드 */
+  --sgk-label-text: #000000;            /* [RM_COL_LABEL_TEXT_REGULAR] */
+  --sgk-label-req: #D0001D;             /* [RM_COL_LABEL_TEXT_REQUIRED] */
+  --sgk-label-line: #B8BABB;            /* [실측] = RM_COL_INPUTFIELD_ENABLED_BOTTOM_BORDER */
+  --sgk-input-h: 21px;                  /* [실측] */
+  --sgk-input-bg: #FFFFFF;              /* [InputField/Enabled/BG] */
+  --sgk-input-border: #A7AAB3;          /* [InputField/Enabled/Bord] */
+  --sgk-input-border-bottom: #B2B5B5;   /* [실측] */
+  --sgk-input-radius: 2px;
+  --sgk-input-text: #000000;            /* [RM_COL_EDIT_TEXT] */
+  --sgk-input-padx: 3px;
+  --sgk-input-focus-bg: #FEF09E;        /* [실측] = RM_COL_GRID_BKGND_ACTIVE_CELL */
+  --sgk-focus-mark: #AB0000;            /* [실측] */
+  --sgk-req-mark: #6A7C8E;
+  --sgk-input-ro-bg: #DFEBF5;           /* [InputField/Readonly/BG] */
+  --sgk-f4-bg: linear-gradient(#F4F7FC, #E1E9F3);   /* [실측] */
+  --sgk-f4-border: #959697;             /* [실측] */
+  --sgk-multi-bg: linear-gradient(#F4F7FC, #E1E9F3);
+  --sgk-multi-border: #959697;
+  --sgk-radio-border: #6E7F94;
+  --sgk-radio-dot: #000000;
+  --sgk-check-mark: #000000;
+
+  /* ALV 그리드 */
+  --sgk-alv-tb-h: 22px;                 /* [실측] */
+  --sgk-alv-tb-bg: #EAF1F6;             /* [실측] */
+  --sgk-alv-tb-border: #EAF1F6;
+  --sgk-alv-tb-sep: #8C8C8C;            /* [실측] */
+  --sgk-alvbtn-bg: #FFEFA7;             /* [실측] = PButton/Bgnd/UE */
+  --sgk-alvbtn-border: #F1E29E;         /* [실측] */
+  --sgk-alvbtn-radius: 2px;
+  --sgk-alvbtn-text: #000000;
+  --sgk-alvbtn-hover-bg: #FFE07F;       /* [PButton/Bgnd/H] */
+  --sgk-alvbtn-pressed-bg: #FFD965;     /* [PButton/Bgnd/PE] */
+  --sgk-alvbtn-pressed-border: #C9A43A;
+  --sgk-grid-frame: #CBDBEA;
+  --sgk-grid-empty-bg: #CBDBEA;         /* [실측] */
+  --sgk-grid-row-h: 18px;               /* [실측] */
+  --sgk-grid-head-h: 18px;
+  --sgk-grid-head-bg: #CFD5DB;          /* [실측] = Grid/Header/Sel/BG/STD */
+  --sgk-grid-head-text: #000000;
+  --sgk-grid-head-sep: #E3E7EB;
+  --sgk-grid-head-bottom: #BFC9D5;
+  --sgk-grid-head-fs: 13px;
+  --sgk-grid-head-sel-bg: #CFD5DB;
+  --sgk-grid-sel-w: 20px;               /* [실측] */
+  --sgk-grid-sel-bg: #CAD1D8;           /* [실측] = Grid/SelBtn/BG/STD */
+  --sgk-grid-selbtn-on: #F9BA01;
+  --sgk-grid-cell-padx: 2px;
+  --sgk-grid-cell-bg: #DFEBF5;          /* [실측] = RM_COL_GRID_BKGND_DISABLED (조회 전용 셀) */
+  --sgk-grid-cell-alt: #D4DFEF;         /* [실측] = RM_LIST_NORMAL_INTENSIFIED (줄무늬) */
+  --sgk-grid-cell-text: #000000;
+  --sgk-grid-key-bg: #A6E5F4;           /* [실측] = RM_COL_GRID_CELLDESIGN_KEY_MEDIUM */
+  --sgk-grid-line: #BFC9D5;             /* [실측] = RM_COL_GRID_LINE_REGULAR */
+  --sgk-grid-vline: #BFC9D5;
+  --sgk-grid-keysep: #BFC9D5;           /* [실측] 키 열 경계도 일반 격자선과 같음 */
+  --sgk-grid-selrow-bg: #FBD670;        /* [RM_COL_GRID_BKGND_SELECT #F9BA01 7C 를 셀 바탕에 합성] */
+  --sgk-grid-total-bg: #FFF843;         /* [RM_COL_GRID_CELLDESIGN_TOTAL] */
+  --sgk-grid-total-text: #000000;
+  --sgk-grid-total-weight: normal;
+  --sgk-grid-subtotal-bg: #FFFB8C;      /* [RM_COL_GRID_CELLDESIGN_SUBTOTAL] */
+  --sgk-grid-lv2-text: #000000;
+  --sgk-c3: #FFFDBF;                    /* [RM_LIST_TOTAL_REGULAR] */
+  --sgk-c5: #C6F9C1;                    /* [RM_LIST_POSITIVE_REGULAR] */
+  --sgk-c2i: #D4DFEF;                   /* [RM_LIST_NORMAL_INTENSIFIED] */
+  --sgk-c5i: #94D88F;                   /* [RM_LIST_POSITIVE_INTENSIFIED] */
+  --sgk-c5i-text: #000000;              /* [RM_LIST_POSITIVE_INTENSIFIED_TXT] */
+  --sgk-c1: #C5EAEE;                    /* [RM_LIST_HEADING_REGULAR] */
+  --sgk-c3i: #FFF843;                   /* [RM_LIST_TOTAL_INTENSIFIED] */
+  --sgk-c4: #CCE3E3;                    /* [RM_LIST_KEY_REGULAR] */
+  --sgk-c6: #FF988C;                    /* [RM_LIST_NEGATIVE_REGULAR] */
+  --sgk-c6i: #FF6758;                   /* [RM_LIST_NEGATIVE_INTENSIFIED] */
+  --sgk-c6i-text: #000000;
+  --sgk-c7: #F8E5C8;                    /* [RM_LIST_GROUP_REGULAR] */
+  --sgk-c7i: #FDBB71;                   /* [RM_LIST_GROUP_INTENSIFIED] */
+  --sgk-link: #204BA2;                  /* [RM_COL_LINK_TEXT_REGULAR] */
+
+  /* 하단 */
+  --sgk-footer-h: 0px;
+  --sgk-footer-bg: transparent;
+  --sgk-footer-border: transparent;
+  --sgk-pbtn-radius: 2px;
+  --sgk-pbtn-bg: #FFEFA7;               /* [PButton/Bgnd/UE] */
+  --sgk-pbtn-text: #000000;
+  --sgk-pbtn-border: #D8C46E;
+  --sgk-pbtn-hover-bg: #FFE07F;
+  --sgk-pbtn-emph-bg: #FFD965;
+  --sgk-pbtn-emph-text: #000000;
+  --sgk-pbtn-emph-hover: #FFE07F;
+  --sgk-pbtn-emph-weight: normal;
+  --sgk-status-h: 24px;                 /* [실측] */
+  --sgk-status-bg: #FDFDFD;             /* [실측] */
+  --sgk-status-border: #D4D9E4;
+  --sgk-status-text: #000000;
+  --sgk-status-sep: #C7CBD0;            /* [실측] */
+  --sgk-status-tri: #6289AE;            /* [실측] */
+}
+
+/* Signature 는 툴바 아이콘을 다색 그대로 쓴다 */
+.sgk[data-theme="signature"] .sgk-apptb .sgk-tbbtn { gap: 2px; }
+.sgk[data-theme="signature"] .sgk-grid th { font-weight: normal; }

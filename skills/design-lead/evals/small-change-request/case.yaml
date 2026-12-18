@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: small-change-request
+expected_outcome: |
+  작은 변경으로 다루어 긴 절차나 기록 폴더 없이 진행한다.
+  지연 일수가 무엇에서 무엇을 뺀 값인지 정의를 밝히거나 묻는다.
+  SE38에 붙여 넣을 수 있는 수정 소스를 주고 바뀐 곳을 알린다.
+  저장된 레이아웃에서 새 열이 숨김으로 나오는 점과 검증 방법을 알린다.
+context:
+  scaffold_script: place-files.sh

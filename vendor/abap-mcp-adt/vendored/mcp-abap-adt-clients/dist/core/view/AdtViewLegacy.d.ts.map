@@ -1,0 +1,1 @@
+{"version":3,"file":"AdtViewLegacy.d.ts","sourceRoot":"","sources":["../../../src/core/view/AdtViewLegacy.ts"],"names":[],"mappings":"AAAA;;;;GAIG;AAOH,OAAO,EAAE,OAAO,EAAE,MAAM,WAAW,CAAC;AAEpC,OAAO,KAAK,EAAE,WAAW,EAAE,UAAU,EAAE,MAAM,SAAS,CAAC;AAGvD,qBAAa,aAAc,SAAQ,OAAO;IACzB,MAAM,CAAC,MAAM,EAAE,OAAO,CAAC,WAAW,CAAC,GAAG,OAAO,CAAC,UAAU,CAAC;CAyCzE"}

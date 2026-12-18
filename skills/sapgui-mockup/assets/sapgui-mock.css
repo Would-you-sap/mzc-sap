@@ -1,0 +1,30 @@
+/* 시안 조작 막대와 무대 (SAP 화면 밖) */
+body { margin: 0; background: #E9E9E9; font: 12px "Malgun Gothic", Arial, sans-serif; color: #333; }
+.mk-bar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 14px; padding: 8px 16px; background: #2B2B2B; color: #DDD; flex-wrap: wrap; }
+.mk-bar b { color: #FFF; font-size: 13px; }
+.mk-seg { display: inline-flex; border: 1px solid #555; border-radius: 4px; overflow: hidden; }
+.mk-seg button { background: #3A3A3A; color: #CCC; border: 0; padding: 4px 12px; font: inherit; cursor: pointer; }
+.mk-seg button + button { border-left: 1px solid #555; }
+.mk-seg button.on { background: #5A8DEE; color: #FFF; }
+.mk-bar label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.mk-note { margin-left: auto; color: #999; font-size: 11px; }
+.mk-stage { padding: 16px; }
+.mk-stage .sgk { max-width: var(--mk-max, 1440px); margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.mk-flow-sep { max-width: var(--mk-max, 1440px); margin: 14px auto; display: flex; align-items: center; gap: 10px; color: #777; font-size: 12px; }
+.mk-flow-sep::before, .mk-flow-sep::after { content: ""; flex: 1; height: 1px; background: #BBB; }
+.mk-note-mark { display: none; color: #B00020; font: bold 10px "Malgun Gothic", sans-serif; margin-left: 2px; }
+.sgk-show-spec .mk-note-mark { display: inline; }
+.mk-screen-note { display: none; max-width: var(--mk-max, 1440px); margin: 0 auto 8px; padding: 6px 10px; background: #FFF8D6; border: 1px solid #E6D27A; color: #5A4A00; font-size: 12px; }
+.mk-show-spec .mk-screen-note { display: block; }
+.mk-screen-note ol { margin: 4px 0 0; padding-left: 20px; }
+.mk-screen-note li { margin: 1px 0; }
+.mk-screen-note li b { color: #7A5A00; margin-right: 4px; }
+/* 메모 안 줄바꿈(\n)을 그대로 보인다. 긴 전기 설명을 단계별로 적을 때 */
+.mk-screen-note > div, .mk-screen-note li { white-space: pre-line; }
+.mk-flow-sep.is-branch { color: #0854A0; }
+.sgk .sgk-content.is-alv { display: flex; flex-direction: column; padding: 4px 6px 6px; }
+.sgk[data-theme="quartz"] .sgk-content.is-alv { padding: 8px 9px 10px; }
+.sgk .sgk-content.is-alv .sgk-alv { flex: 1; }
+.sgk-grid td.sgk-sel, .sgk-grid th.sgk-sel { cursor: pointer; }
+.sgk-grid tr.has-kids .sgk-exp { cursor: pointer; }
+.sgk [data-act] { cursor: pointer; }

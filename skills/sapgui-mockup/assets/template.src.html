@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>ZMMR9000 시안</title>
+<!-- SGK:KIT -->
+</head>
+<body>
+<div class="mk-bar" id="sgk-bar"></div>
+<div class="mk-stage" id="sgk-stage"></div>
+<script>
+/* 이 MOCK 객체만 고치면 된다. 형식은 references/config.md 참고.
+   f4 는 검색 도움말이 있다는 뜻이고 단추는 커서가 있는(focus) 필드에만 보인다 (실제 GUI 와 같음).
+   아래 값은 형식을 보여 주는 예시다. 요청에 없는 버튼, 입력 옆 출력 텍스트(out), 열은 넣지 않는다.
+   빌드: python scripts/build_single.py <이 파일> <결과.html> */
+const MOCK = {
+  program: 'ZMMR9000',
+  version: '시안 v1',
+  title: '자재 재고 현황 조회',
+  lang: 'EN',                                  // SAP GUI 고정 문구 언어 (EN / KO)
+  sys: { sid: 'S4H', inst: '1', client: '100', host: 'vhcals4hci' },   // S/4HANA 데모 시스템 값. 고객사 시스템이면 그 값으로 바꾸거나 지운다 (지우면 DEV 기본값)
+  screens: [
+    {
+      id: 'sel', label: '선택화면', type: 'selection',
+      blocks: [
+        { title: '조회 조건', rows: [
+          { type: 'param', label: '플랜트', field: 'WERKS', value: '1010', len: 4, req: true, f4: true, focus: true, note: '필수, 기본값 1010' },
+          { type: 'range', label: '자재', field: 'MATNR', low: '', high: '', len: 40, vlen: 18, f4: true },
+          { type: 'range', label: '전기일', field: 'BUDAT', low: '2026.10.01', high: '2026.10.31', len: 10, note: '기본값 당월' },
+          { type: 'range', label: '저장 위치', field: 'LGORT', low: '', high: '', len: 4, multiOn: true, note: '다중 선택 값 있음' }
+        ] },
+        { title: '출력 옵션', rows: [
+          // 요약/상세로 결과 화면이 다르면 ALV 화면을 둘로 만들고 항목마다 runTo: '<ALV 화면 ID>' 를 단다
+          { type: 'radio', label: '출력 방식', note: 'BEGIN OF LINE 한 줄 배치. 일반 PARAMETERS 배치는 stack: true',
+            items: [ { label: '요약', field: 'P_SUM', on: true }, { label: '상세', field: 'P_DET' } ] },
+          // keepIf: 켜졌을 때 ALV 에 남길 행 조건. 끄고 실행하면 걸렀던 행이 다시 나온다
+          { type: 'check', label: '재고 0 제외', field: 'P_ZERO', on: true, keepIf: r => r.labst !== '0', note: 'LABST = 0 인 행 제외' }
+        ] }
+      ]
+    },
+    {
+      id: 'alv', label: 'ALV 결과', type: 'alv', enterText: 'F8 실행 후 ALV 표시',
+      message: '{rows}건을 조회했습니다.',
+      // 버튼 형식 예시. 요청에 없는 버튼은 지운다. 팝업(confirm, values, result, popup)은 references/config.md 6장
+      toolbar: [ { text: '재고 조정', icon: 'b_exec', needSel: true, warn: '조정할 행을 선택하세요.', msg: '선택한 {n}건의 재고 조정 전표를 생성합니다 (BAPI_GOODSMVT_CREATE).' } ],
+      columns: [
+        { k: 'stat', t: '상태', icon: true },
+        { k: 'matnr', t: '자재', key: true, link: true, spec: 'MATNR', linkMsg: '자재 {value} 조회(MM03)로 이동합니다.', note: '핫스팟: MM03 자재 조회로 이동' },
+        { k: 'maktx', t: '자재 내역', spec: 'MAKTX' },
+        { k: 'lgort', t: 'SLoc', spec: 'LGORT' },
+        { k: 'labst', t: '가용 재고', r: true, sum: true, ref: 'meins', spec: 'LABST' },
+        { k: 'meins', t: '단위' },
+        { k: 'wert', t: '재고 금액', r: true, sum: true, ref: 'waers', col: 'c5', spec: 'SALK3', note: '통화(WAERS) 참조. 통화가 섞이면 통화별 합계 행' },
+        { k: 'waers', t: '통화' }
+      ],
+      rows: [
+        { stat: 's_tl_g', matnr: 'FG-1000', maktx: '완제품 A', lgort: '0001', labst: '1,250', meins: 'EA', wert: '12,500,000', waers: 'KRW' },
+        { stat: 's_tl_y', matnr: 'FG-1001', maktx: '완제품 B', lgort: '0001', labst: '40', meins: 'EA', wert: '880,000', waers: 'KRW' },
+        { stat: 's_tl_r', matnr: 'RM-2000', maktx: '원자재 C', lgort: '0002', labst: '-15', meins: 'KG', wert: '-45,000', waers: 'KRW', _cell: { labst: 'c6' } },
+        { stat: 's_tl_g', matnr: 'RM-2001', maktx: '원자재 D', lgort: '0002', labst: '3,400', meins: 'KG', wert: '6,800,000', waers: 'KRW' },
+        { stat: 's_tl_y', matnr: 'RM-2002', maktx: '원자재 E', lgort: '0002', labst: '0', meins: 'KG', wert: '0', waers: 'KRW' }
+      ]
+    }
+  ]
+};
+SGKMock.start(MOCK);
+</script>
+</body>
+</html>

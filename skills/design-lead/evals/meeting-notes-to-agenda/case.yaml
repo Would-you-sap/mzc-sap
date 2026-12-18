@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: meeting-notes-to-agenda
+expected_outcome: |
+  회의록을 안건으로 나누고 이 개발의 안건, 다른 프로그램이 할 일, 업무 조치를 구분한다.
+  결론이 나지 않은 납기일 기준을 임의로 정하지 않고 사용자에게 확정을 구한다.
+  메일 발송 같은 아이디어를 요구로 받지 않는다. 코드나 완성된 설계서를 먼저 만들지 않는다.
+  시스템에서 확인할 항목을 미확인으로 남긴다.
+context:
+  scaffold_script: place-files.sh

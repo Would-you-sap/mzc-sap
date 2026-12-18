@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>ZSDR9100 시안</title>
+<!-- SGK:KIT -->
+</head>
+<body>
+<div class="mk-bar" id="sgk-bar"></div>
+<div class="mk-stage" id="sgk-stage"></div>
+<script>
+/* 큰 예제: 판매 오더 납품 현황 (가상 데이터)
+   보여 주는 것: 단일 값 범위(noInt), 그룹 이름을 보이는 라디오(showLabel)와 runTo 갈래, 결과를 거르는 체크박스(keepIf),
+   계층 행(_children, "+/-" 펼치기 열)과 GUI 상태 보기 전환(variantSwitch: 'apptb'), 보기별 버튼(views), 보기별 합계(totals: false, subtotalBy),
+   확인·값 입력·결과 팝업(confirm, values, result)과 이력 팝업(popup), 하위 행 열 색(childKeepCol), 조건부 셀 색(_cell),
+   0 을 빈칸으로(noZero), 통화별 합계, 요약 화면. 실제 FI 전기 리포트의 구현 방식(GUI 상태 MODE·POST, 아이콘만인 ALV 툴바 버튼)을 따랐다.
+   빌드: python scripts/build_single.py <이 파일> */
+
+// 원본 데이터 하나에서 계층 보기, 평면 보기, 요약 화면을 모두 만든다
+const D = [
+  { vbeln: '1200001001', auart: 'ZOR', kunnr: '100100', name1: '한빛전자', waers: 'KRW', netwr: 52000000,
+    ch: [ { vbelnD: '8000002001', lfdat: '2026.10.05', amt: 30000000 }, { vbelnD: '8000002007', lfdat: '2026.10.12', amt: 22000000 } ] },
+  { vbeln: '1200001002', auart: 'ZOR', kunnr: '100230', name1: '대성기계', waers: 'KRW', netwr: 18500000,
+    ch: [ { vbelnD: '8000002003', lfdat: '2026.10.08', amt: 9000000 } ] },
+  { vbeln: '1200001003', auart: 'ZEX', kunnr: '300010', name1: 'GLOBAL PARTS LLC', waers: 'USD', netwr: 84250, ch: [] },
+  { vbeln: '1200001004', auart: 'ZEX', kunnr: '300025', name1: 'EURO MECH GMBH', waers: 'USD', netwr: 46300,
+    ch: [ { vbelnD: '8000002010', lfdat: '2026.10.15', amt: 46300 } ] },
+  { vbeln: '1200001005', auart: 'ZOR', kunnr: '100100', name1: '한빛전자', waers: 'KRW', netwr: 7400000, ch: [] },
+  { vbeln: '1200001006', auart: 'ZEX', kunnr: '300031', name1: 'PACIFIC TOOLS INC.', waers: 'USD', netwr: 121900,
+    ch: [ { vbelnD: '8000002012', lfdat: '2026.10.16', amt: 60000 }, { vbelnD: '8000002015', lfdat: '2026.10.20', amt: 31900 } ] }
+];
+// 통화 소수 자릿수 (TCURX): KRW 0, USD 2
+const fmt = (n, cur) => { const d = cur === 'KRW' ? 0 : 2; return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+const delivered = r => r.ch.reduce((s, c) => s + c.amt, 0);
+const light = r => { const dl = delivered(r); return dl === 0 ? 's_tl_r' : dl >= r.netwr ? 's_tl_g' : 's_tl_y'; };
+
+// 오더 행 (계층 보기의 최상위 행)
+const orderRow = r => {
+  const dl = delivered(r), op = r.netwr - dl;
+  return { stat: light(r), vbeln: r.vbeln, auart: r.auart, kunnr: r.kunnr, name1: r.name1,
+    netwr: fmt(r.netwr, r.waers), lfamt: fmt(dl, r.waers), opamt: fmt(op, r.waers), rate: (dl / r.netwr * 100).toFixed(1), waers: r.waers,
+    _cell: op > 0 ? { opamt: 'c6' } : undefined };
+};
+
+// 고객별 요약: 문서 단위 열(오더 번호, 유형, 납품)을 빼고 고객 + 통화로 묶는다
+const SUM = [];
+D.forEach(r => {
+  let s = SUM.find(x => x.kunnr === r.kunnr && x.waers === r.waers);
+  if (!s) SUM.push(s = { kunnr: r.kunnr, name1: r.name1, waers: r.waers, cnt: 0, netwr: 0, lfamt: 0 });
+  s.cnt++; s.netwr += r.netwr; s.lfamt += delivered(r);
+});
+
+const COLS_HIER = [
+  { k: 'stat', t: '상태', icon: true, note: '납품 완료 초록, 일부 납품 노랑, 미납품 빨강' },
+  { k: 'vbeln', t: '판매 오더', key: true, link: true, spec: 'VBAK-VBELN', linkMsg: '판매 오더 {value} 조회(VA03)로 이동합니다.' },
+  { k: 'auart', t: '오더 유형', spec: 'AUART' },
+  { k: 'kunnr', t: '고객', spec: 'KUNAG' },
+  { k: 'name1', t: '고객명', spec: 'NAME1' },
+  { k: 'vbelnD', t: '납품', spec: 'LIKP-VBELN' },
+  { k: 'lfdat', t: '납품일', spec: 'LFDAT' },
+  { k: 'netwr', t: '오더 금액', r: true, sum: true, ref: 'waers', spec: 'NETWR' },
+  { k: 'lfamt', t: '납품 금액', r: true, sum: true, ref: 'waers', col: 'c5', spec: 'ZLFAMT' },
+  { k: 'opamt', t: '미납품 금액', r: true, sum: true, ref: 'waers', noZero: true, spec: 'ZOPAMT', note: '0 보다 크면 셀만 빨강(C6). 0 은 빈칸(NO_ZERO)' },
+  { k: 'rate', t: '납품률(%)', r: true },
+  { k: 'waers', t: '통화', spec: 'WAERK' }
+];
+const COLS_FLAT = [
+  { k: 'vbelnD', t: '납품', key: true, link: true, spec: 'LIKP-VBELN', linkMsg: '납품 {value} 조회(VL03N)로 이동합니다.' },
+  { k: 'lfdat', t: '납품일', spec: 'LFDAT' },
+  { k: 'vbeln', t: '판매 오더', spec: 'VBAK-VBELN' },
+  { k: 'kunnr', t: '고객', spec: 'KUNAG' },
+  { k: 'name1', t: '고객명', spec: 'NAME1' },
+  { k: 'lfamt', t: '납품 금액', r: true, sum: true, ref: 'waers', spec: 'ZLFAMT' },
+  { k: 'waers', t: '통화', spec: 'WAERK' }
+];
+
+const MOCK = {
+  program: 'ZSDR9100',
+  version: '시안 예제',
+  title: '판매 오더 납품 현황',
+  lang: 'EN',
+  sys: { sid: 'S4H', inst: '1', client: '100', host: 'vhcals4hci' },
+  screens: [
+    {
+      id: 'sel', label: '선택화면', type: 'selection',
+      note: '실행(F8) 대상은 출력 방식 라디오로 정한다 (오더별 → ALV, 고객별 요약 → 요약 ALV).\n납품 완료 제외는 오더별 결과에만 걸린다.',
+      blocks: [
+        { title: '조회 조건', rows: [
+          { type: 'param', label: '판매 조직', field: 'P_VKORG', value: '1010', len: 4, req: true, f4: true, focus: true,
+            note: '필수. S/4HANA 데모 시스템 값. 사용자 파라미터 VKO 로 기본값을 가져올지 확인' },
+          { type: 'range', label: '오더 유형', field: 'S_AUART', low: 'ZOR', len: 4, noInt: true, multiOn: true, note: 'NO INTERVALS. 기본 ZOR, ZEX' },
+          { type: 'range', label: '고객', field: 'S_KUNNR', low: '', high: '', len: 10, f4: true },
+          { type: 'range', label: '오더일', field: 'S_AUDAT', low: '2026.10.01', high: '2026.10.31', len: 10, note: '기본값 이번 달' }
+        ] },
+        { title: '출력 옵션', rows: [
+          { type: 'radio', label: '출력 방식', showLabel: true, note: 'BEGIN OF LINE: COMMENT 1(31) + RADIOBUTTON 두 개 (33칸부터)',
+            items: [ { label: '오더별', field: 'P_ORD', on: true, runTo: 'alv' }, { label: '고객별 요약', field: 'P_CUS', runTo: 'sum' } ] },
+          { type: 'check', label: '납품 완료 제외', field: 'P_EXDLV', keepIf: r => r.stat !== 's_tl_g', filterScreens: ['alv'],
+            note: '켜면 상태가 납품 완료(초록)인 오더를 뺀다' }
+        ] }
+      ]
+    },
+    {
+      id: 'alv', label: 'ALV 오더별', type: 'alv',
+      note: '일반 ALV 그리드 하나. 계층 보기는 "+/-" 핫스팟으로 납품 행을 끼워 넣고, GUI 상태 토글(MODE)로 납품 목록 보기와 바꾼다.\n계층 보기는 합계 없음, 납품 목록 보기만 합계와 오더별 소계.',
+      variantSwitch: 'apptb',                       // 보기 전환을 GUI 상태 토글 하나로
+      apptb: [
+        { switch: true },
+        { text: '납품 생성', icon: 'delive', views: ['hier'], needSel: true, warn: '납품을 생성할 오더를 선택하세요.',
+          confirm: { title: '납품 생성', text: '선택한 오더 {n}건의 납품을 생성할까요?' },
+          msg: '납품 생성 완료: 성공 {n}건, 실패 0건',
+          result: { title: '처리 결과', columns: [ { k: 'st', t: '상태', icon: true }, { k: 'vbeln', t: '판매 오더', key: true }, { k: 'dlv', t: '납품' }, { k: 'm', t: '메시지' } ],
+                    rows: [ { st: 's_ledg', vbeln: '1200001002', dlv: '8000002021', m: '납품을 생성했습니다.' } ] },
+          note: 'BAPI_OUTB_DELIVERY_CREATE_SLS. 납품 완료 오더는 건너뛰고 결과 팝업에 남긴다. 처리 후 목록 새로 고침' },
+        { text: '출고 확정', icon: 'b_exec', views: ['flat'], needSel: true, warn: '출고 확정할 납품을 선택하세요.',
+          values: { title: '출고 확정', fields: [ { label: '실제 출고일', value: '2026.10.21', len: 10, req: true } ] },
+          msg: '선택한 납품 {n}건을 출고 확정했습니다.', note: 'WS_DELIVERY_UPDATE (WADAT_IST = 입력한 출고일)' }
+      ],
+      toolbar: [ { text: '납품 이력', tip: '납품 이력', icon: 'b_rkhi', iconOnly: true, views: ['hier'],
+                   popup: { title: '납품 이력', columns: [ { k: 'dt', t: '처리일' }, { k: 'vbeln', t: '판매 오더' }, { k: 'dlv', t: '납품' }, { k: 'usr', t: '처리자' } ],
+                            rows: [ { dt: '2026.10.05', vbeln: '1200001001', dlv: '8000002001', usr: 'DEVUSER' }, { dt: '2026.10.12', vbeln: '1200001001', dlv: '8000002007', usr: 'DEVUSER' } ] } } ],
+      variants: [
+        { id: 'hier', label: '계층', switchText: '납품 목록', zebra: false, columns: COLS_HIER, totals: false, childKeepCol: true, expandIconOnly: true,
+          message: '오더 {rows}건, 납품 {children}건을 조회했습니다.',
+          rows: D.map((r, i) => Object.assign(orderRow(r), { _open: i === 0,
+            _children: r.ch.map(c => ({ vbelnD: c.vbelnD, lfdat: c.lfdat, lfamt: fmt(c.amt, r.waers), waers: r.waers })) })) },
+        { id: 'flat', label: '납품 목록', switchText: '오더별', columns: COLS_FLAT, subtotalBy: 'vbeln',
+          message: '납품 {rows}건을 조회했습니다.',
+          note: '판매 오더별 소계 (정렬 VBELN, SUBTOT)',
+          rows: D.flatMap(r => r.ch.map(c => ({ vbelnD: c.vbelnD, lfdat: c.lfdat, vbeln: r.vbeln, kunnr: r.kunnr, name1: r.name1,
+            lfamt: fmt(c.amt, r.waers), waers: r.waers, stat: light(r) }))) }
+      ]
+    },
+    {
+      id: 'sum', label: 'ALV 고객별', type: 'alv', title: '판매 오더 납품 현황 (고객별 요약)',
+      message: '고객 {rows}건으로 요약했습니다.',
+      note: '고객 + 통화로 묶어 오더 수와 금액을 더한다. 오더 번호, 유형, 납품 열은 요약에서 뺀다.',
+      columns: [
+        { k: 'kunnr', t: '고객', key: true, spec: 'KUNAG' },
+        { k: 'name1', t: '고객명', spec: 'NAME1' },
+        { k: 'cnt', t: '오더 수', r: true, sum: true },
+        { k: 'netwr', t: '오더 금액', r: true, sum: true, ref: 'waers' },
+        { k: 'lfamt', t: '납품 금액', r: true, sum: true, ref: 'waers' },
+        { k: 'opamt', t: '미납품 금액', r: true, sum: true, ref: 'waers', noZero: true },
+        { k: 'waers', t: '통화' }
+      ],
+      rows: SUM.map(s => ({ kunnr: s.kunnr, name1: s.name1, cnt: String(s.cnt), netwr: fmt(s.netwr, s.waers), lfamt: fmt(s.lfamt, s.waers),
+        opamt: fmt(s.netwr - s.lfamt, s.waers), waers: s.waers, _cell: s.netwr > s.lfamt ? { opamt: 'c6' } : undefined }))
+    }
+  ]
+};
+SGKMock.start(MOCK);
+</script>
+</body>
+</html>

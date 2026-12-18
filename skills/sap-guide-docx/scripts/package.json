@@ -1,0 +1,9 @@
+{
+  "name": "sap-guide-docx-scripts",
+  "private": true,
+  "description": "md2docx.js 의존성 (docx 생성, 목차 점선 리더 덧붙이기)",
+  "dependencies": {
+    "docx": "9.12.0",
+    "jszip": "3.10.2"
+  }
+}

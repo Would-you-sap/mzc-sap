@@ -1,0 +1,42 @@
+{
+  "pool": "ZSDR0100 - 수주 처리",
+  "lanes": [
+    {"id": "sales", "name": "영업 담당"},
+    {"id": "wh", "name": "출하 담당"},
+    {"id": "ar", "name": "채권 담당"},
+    {"id": "cust", "name": "고객", "sub": "외부"}
+  ],
+  "nodes": [
+    {"id": "start", "lane": "sales", "col": 0, "type": "start", "label": "고객 주문 접수"},
+    {"id": "so", "lane": "sales", "col": 1, "type": "task", "icon": "user", "label": "Sales Order(판매오더) 생성", "sub": "VA01"},
+    {"id": "credit", "lane": "sales", "col": 2, "type": "subprocess", "label": "Credit Management(여신 관리) (BD6)"},
+    {"id": "gw", "lane": "sales", "col": 3, "type": "xor", "label": "여신 통과?"},
+    {"id": "block", "lane": "sales", "col": 4, "type": "task", "icon": "user", "label": "차단 오더 검토"},
+    {"id": "dlv", "lane": "wh", "col": 4, "type": "task", "icon": "user", "label": "Outbound Delivery(납품) 생성·출고", "sub": "VL01N, VL02N"},
+    {"id": "bill", "lane": "ar", "col": 5, "type": "task", "icon": "user", "label": "Billing Document(대금청구) 생성", "sub": "VF01"},
+    {"id": "end", "lane": "ar", "col": 6, "type": "end", "label": "프로세스 종료"},
+    {"id": "cust_po", "lane": "cust", "col": 0, "type": "external", "label": "고객 구매 시스템"},
+    {"id": "note", "lane": "wh", "col": 2, "type": "annotation", "label": "여신 차단 시 영업 담당이 해제 후 재진행"}
+  ],
+  "edges": [
+    {"from": "start", "to": "so"},
+    {"from": "so", "to": "credit"},
+    {"from": "credit", "to": "gw"},
+    {"from": "gw", "to": "block", "label": "아니오"},
+    {"from": "gw", "to": "dlv", "label": "예"},
+    {"from": "block", "to": "dlv"},
+    {"from": "dlv", "to": "bill"},
+    {"from": "bill", "to": "end"},
+    {"from": "cust_po", "to": "start", "type": "msg", "label": "주문", "exit": "t", "enter": "b"},
+    {"from": "note", "to": "block", "type": "assoc", "exit": "t", "enter": "b", "enter_off": -34}
+  ],
+  "legend": [
+    {"kind": "start", "text": "시작 이벤트"},
+    {"kind": "end", "text": "종료 이벤트"},
+    {"kind": "gateway", "text": "분기"},
+    {"kind": "box", "tone": "blue", "text": "활동"},
+    {"kind": "box", "tone": "yellow", "text": "외부 참여자"},
+    {"kind": "line", "type": "seq", "text": "순서 흐름"},
+    {"kind": "line", "type": "msg", "text": "메시지 흐름"}
+  ]
+}

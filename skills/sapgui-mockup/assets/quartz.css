@@ -1,0 +1,227 @@
+/* SAP GUI 시안 키트: Quartz Light 테마
+   출처 표기: [실측] = S4H Quartz 화면 스크린샷(200% 배율) 픽셀을 1/2 로 환산한 값 (2026-10-21, 4장),
+              [XML ID] = SapRm.dll QUARTZ_THEMEXML 값, [조각] = QUARTZ_THEMEBITMAP 조각 픽셀, [추정] = 화면에 없어 대조하지 못한 값.
+   글꼴은 72 (SAP GUI 8.00 설치 시 Windows 에 함께 설치됨). 한글은 72 에 글리프가 없어 맑은 고딕으로 대체된다. */
+
+.sgk[data-theme="quartz"] {
+  --sgk-font: "72", "Malgun Gothic", "Arial Unicode MS", Arial, sans-serif;   /* [실측] 글자 모양 대조 */
+  --sgk-fs: 14px;                       /* [실측] "Company Code 1010" 폭 */
+  --sgk-text: #32363A;                  /* [실측] = RM_LIST_NORMAL_REGULAR_TXT */
+  --sgk-output-text: #6A6D70;           /* [실측] 출력 필드 글자 ("Company Code 1010") */
+  --sgk-icon-font: "SAPGUI-Belize-Icons";  /* [RM_FONT_SAPGUI_SYMBOL_REGULAR] */
+  --sgk-icon-mono: #0854A0;
+  --sgk-icon-neutral: #0854A0;          /* [실측] 툴바 아이콘 단색. 초록 체크 같은 의미색은 유지 */
+  --sgk-screen-bg: #F7F7F7;             /* [실측] = RM_COL_CONTAINER_BACKGROUND_REGULAR */
+  --sgk-win-border: #D9D9D9;            /* [RM_COL_FRAME_BORDER] */
+  --sgk-win-min-h: 660px;
+
+  /* 메뉴 막대: 어두운 바탕, 오른쪽에 시스템 정보와 창 단추 */
+  --sgk-menubar-h: 25px;                /* [실측] */
+  --sgk-menubar-bg: #354A5F;            /* [실측] */
+  --sgk-menubar-border: #7996B4;        /* [실측] = RM_COL_CAPTION_SEPARATOR_ACTIVE */
+  --sgk-menubar-text: #D1E8FF;          /* [실측] = RM_COL_MENUBAR_TEXT_REGULAR */
+  --sgk-menubar-fs: 14px;               /* [실측] */
+  --sgk-menubar-padl: 8px;
+  --sgk-menubar-itempadx: 7px;
+  --sgk-menubar-underline: underline;   /* [실측] 단축키 밑줄 표시 */
+  --sgk-menubar-sep: #7996B4;
+  --sgk-menubar-active-bg: transparent;
+  --sgk-menubar-active-border: transparent;
+  --sgk-winctl-bg: transparent;
+  --sgk-winctl-glyph: #D1E8FF;
+
+  /* Quartz 는 시스템 툴바가 없다 */
+  --sgk-systb-h: 0px;
+  --sgk-systb-bg: none;
+  --sgk-systb-border: transparent;
+  --sgk-systb-sep: #D9D9D9;
+  --sgk-okcode-border: #89919A;
+  --sgk-systb-gap-h: 0px;
+  --sgk-systb-gap-bg: none;
+  --sgk-systb-gap-border: transparent;
+
+  /* 머리 막대: 뒤로가기, SAP 로고, 가운데 제목 */
+  --sgk-title-h: 49px;                  /* [실측] 48 + 아래 구분선. = RM_MET_HEADER_HEIGHT */
+  --sgk-title-bg: #354A5F;              /* [실측] = PageHeader/Bgnd 조각 */
+  --sgk-title-border: #354A5F;
+  --sgk-title-border-bottom: #D9D9D9;   /* [실측] */
+  --sgk-title-text: #FFFFFF;            /* [실측] */
+  --sgk-title-font: 400 20px "72", "Malgun Gothic", sans-serif;  /* [실측] 보통 굵기, 기울임 없음 */
+  --sgk-title-pad: 0 12px 0 6px;        /* [RM_MET_BACK_BUTTON_LEFT_OFFSET] */
+
+  /* 툴바 */
+  --sgk-apptb-h: 47px;                  /* [실측] 46 + 아래 구분선 */
+  --sgk-apptb-bg: #FFFFFF;              /* [실측] */
+  --sgk-apptb-border: #D9D9D9;          /* [실측] */
+  --sgk-apptb-text: #0854A0;            /* [실측] */
+  --sgk-apptb-gap: 6px;
+  --sgk-apptb-padx: 16px;               /* [실측] 명령 필드 시작 16.5px, Exit 오른쪽 여백 17px */
+  --sgk-tbbtn-h: 30px;
+  --sgk-tbbtn-padx: 6px;
+  --sgk-tbbtn-gap: 7px;
+  --sgk-tbbtn-radius: 4px;
+  --sgk-tbbtn-text: #0854A0;            /* [실측] = RM_COL_PUSHBUTTON_TEXT_REGULAR */
+  --sgk-tbbtn-fs: 14px;
+  --sgk-tbbtn-hover-bg: #EBF5FE;        /* [PButton/Bgnd/H 조각] */
+  --sgk-tbbtn-hover-border: #EBF5FE;
+
+  /* 본문, 선택화면 블록: 제목은 상자 밖, 상자는 테두리만 */
+  --sgk-content-pad: 21px 9px 12px;     /* [실측] */
+  --sgk-logo-color: #009EDC;            /* [실측] 머리 막대 SAP 로고 */
+  --sgk-block-cols: 122;                /* [실측] 상자 폭 1189px = 122칸 */
+  --sgk-block-inner: 1.7;
+  --sgk-block-bg: transparent;
+  --sgk-block-border: transparent;
+  --sgk-block-radius: 0;
+  --sgk-block-gap: 18px;                /* [실측] 블록 사이 */
+  --sgk-block-head-h: 24px;
+  --sgk-block-head-bg: transparent;
+  --sgk-block-head-border: transparent;
+  --sgk-block-head-text: #32363A;       /* [실측] */
+  --sgk-block-head-weight: 400;         /* [실측] */
+  --sgk-block-head-fs: 16px;            /* [실측] "Selection-Screen" 폭 */
+  --sgk-block-head-padx: 2px;
+  --sgk-block-body-border: #D9D9D9;     /* [실측] */
+  --sgk-block-pad: 9px 0 10px;          /* [실측] */
+  --sgk-cw: 9.75px;                     /* [실측] 다이나프로 1칸 (Signature 의 1.34배) */
+  --sgk-rh: 32px;                       /* [실측] 행 간격 */
+
+  /* 레이블: 오른쪽 정렬 + 콜론, 밑줄 없음 */
+  --sgk-label-text: #6A6D70;            /* [실측] = RM_COL_LABEL_TEXT_REGULAR */
+  --sgk-label-req: #CE3B3B;             /* [RM_COL_LABEL_ASTERISK_FOREGROUND] [추정] 필수 표시는 화면에 없었음 */
+  --sgk-label-line: transparent;        /* [실측] */
+  --sgk-label-justify: flex-end;        /* [실측] */
+  --sgk-label-pad: 0 9px 0 0;           /* [실측] 콜론과 입력필드 사이 */
+  --sgk-label-suffix: ":";              /* [실측] */
+
+  /* 입력필드 */
+  --sgk-input-h: 25px;                  /* [실측] 테두리 포함 */
+  --sgk-input-bg: #FFFFFF;              /* [실측] */
+  --sgk-input-border: #89919A;          /* [실측] = InputField/Enabled/Bord 조각 */
+  --sgk-input-border-bottom: #89919A;
+  --sgk-input-radius: 2px;
+  --sgk-input-text: #32363A;            /* [RM_COL_EDIT_TEXT] */
+  --sgk-input-padx: 4px;
+  --sgk-input-font: "DotumChe", "GulimChe", "Malgun Gothic", monospace;   /* [실측] 155023 의 "1010": 한국어 Windows 의 입력 글자는 고정폭 돋움체. 파일 경로 입력은 본문 글꼴 */
+  --sgk-input-fs: 13.33px;              /* [실측] 숫자 높이 10px (Horizon 과 같다) */
+  --sgk-input-extra: 10px;
+  --sgk-input-focus-bg: #FFFFFF;        /* [실측] 포커스여도 흰 바탕 */
+  --sgk-input-focus-border: #0854A0;    /* [실측] */
+  --sgk-focus-mark: #32363A;            /* [실측] 포커스 모서리 표시 */
+  --sgk-req-mark: #CE3B3B;
+  --sgk-input-ro-bg: #F2F2F2;           /* [RM_COL_EDIT_BKGND_DISABLED] */
+  --sgk-f4-w: 21px;                     /* [실측] */
+  --sgk-f4-gap: 0px;
+  --sgk-f4-bg: #FFFFFF;                 /* [실측] */
+  --sgk-f4-border: #89919A;
+  --sgk-multi-bg: #FFFFFF;              /* [추정] */
+  --sgk-multi-border: #89919A;
+  --sgk-radio-border: #89919A;          /* [실측] */
+  --sgk-radio-on-border: #0854A0;       /* [실측] */
+  --sgk-radio-dot: #0854A0;             /* [실측] */
+  --sgk-check-mark: #0854A0;
+  --sgk-check-radius: 2px;
+
+  /* ALV 그리드 */
+  --sgk-alv-bg: transparent;
+  --sgk-alv-frame: transparent;
+  --sgk-alv-tb-h: 46px;                 /* [실측] */
+  --sgk-alv-tb-bg: transparent;         /* [실측] 툴바 띠 없음 (화면 바탕) */
+  --sgk-alv-tb-border: transparent;
+  --sgk-alv-tb-gap: 8px;
+  --sgk-alv-tb-padx: 0px;
+  --sgk-alv-tb-sep: #D9D9D9;
+  --sgk-alv-tb-sepmx: 2px;
+  --sgk-alvbtn-h: 25px;                 /* [실측] 테두리 있는 흰 버튼 */
+  --sgk-alvbtn-padx: 4px;
+  --sgk-alvbtn-bg: #FFFFFF;             /* [실측] */
+  --sgk-alvbtn-border: #0854A0;         /* [실측] */
+  --sgk-alvbtn-radius: 4px;
+  --sgk-alvbtn-text: #0854A0;
+  --sgk-alvbtn-hover-bg: #EBF5FE;       /* [PButton/Bgnd/H 조각] */
+  --sgk-alvbtn-pressed-bg: #0854A0;     /* [PButton/Bgnd/PE 조각] */
+  --sgk-alvbtn-pressed-border: #0854A0;
+  --sgk-grid-frame: #D8D8D8;            /* [실측] */
+  --sgk-grid-empty-bg: #F2F2F2;         /* [실측] */
+  --sgk-grid-fs: 14px;
+  --sgk-grid-row-h: 25px;               /* [실측] 행 간격 25.5px */
+  --sgk-grid-head-h: 30px;              /* [실측] */
+  --sgk-grid-head-bg: #F2F2F2;          /* [실측] */
+  --sgk-grid-head-text: #32363A;        /* [실측] = RM_COL_ALV_GRID_HEADER_TEXT */
+  --sgk-grid-head-sep: #E4E4E4;
+  --sgk-grid-head-bottom: #D8D8D8;      /* [실측] */
+  --sgk-grid-head-fs: 14px;
+  --sgk-grid-head-sel-bg: #FFFFFF;      /* [실측] 전체 선택 칸 */
+  --sgk-grid-sel-w: 28px;               /* [실측] */
+  --sgk-grid-sel-bg: #F2F2F2;           /* [실측] */
+  --sgk-grid-selsep: #D8D8D8;           /* [실측] */
+  --sgk-selcb-display: inline-block;    /* [실측] 선택 열에 체크박스 */
+  --sgk-grid-selbtn-on: #F2F2F2;
+  --sgk-grid-cell-padx: 2px;
+  --sgk-grid-cell-bg: #EDEDED;          /* [실측] = RM_COL_GRID_BKGND_DISABLED (조회 전용 셀) */
+  --sgk-grid-cell-alt: #F7F7F7;         /* [실측] 줄무늬 */
+  --sgk-grid-cell-text: #32363A;        /* [실측] */
+  --sgk-grid-key-bg: #F5FAFF;           /* [실측] 키 열 */
+  --sgk-grid-keysep: #8C8C8C;           /* [실측] 키 열 오른쪽 경계 */
+  --sgk-grid-line: #E4E4E4;             /* [실측] */
+  --sgk-grid-vline: #E4E4E4;            /* [실측] */
+  --sgk-grid-selrow-bg: #E5F0FA;        /* [RM_COL_GRID_BKGND_SELECT] [추정] */
+  --sgk-grid-total-bg: #FEE056;         /* [RM_COL_ALV_GRID_TOTALS_BKGND] [추정] */
+  --sgk-grid-total-text: #32363A;       /* [RM_COL_ALV_GRID_TOTALS_TEXT] */
+  --sgk-grid-total-weight: 700;
+  --sgk-grid-subtotal-bg: #FFF3BD;      /* [RM_COL_ALV_GRID_SUB_TOTALS_BKGND] [추정] */
+  --sgk-grid-lv2-text: #32363A;
+  --sgk-c3: #FAF1C9;                    /* [RM_LIST_TOTAL_REGULAR] */
+  --sgk-c5: #ABE2C2;                    /* [RM_LIST_POSITIVE_REGULAR] */
+  --sgk-c2i: #F2F2F2;                   /* [RM_LIST_NORMAL_INTENSIFIED] */
+  --sgk-c5i: #107E3E;                   /* [RM_LIST_POSITIVE_INTENSIFIED] */
+  --sgk-c5i-text: #FFFFFF;              /* [RM_LIST_POSITIVE_INTENSIFIED_TXT] */
+  --sgk-c1: #E8E8E8;                    /* [RM_LIST_HEADING_REGULAR] */
+  --sgk-c3i: #FFED9E;                   /* [RM_LIST_TOTAL_INTENSIFIED] */
+  --sgk-c4: #E1F0FF;                    /* [RM_LIST_KEY_REGULAR] */
+  --sgk-c6: #FF8888;                    /* [RM_LIST_NEGATIVE_REGULAR] */
+  --sgk-c6i: #BB0000;                   /* [RM_LIST_NEGATIVE_INTENSIFIED] */
+  --sgk-c6i-text: #FFFFFF;              /* [RM_LIST_NEGATIVE_INTENSIFIED_TXT] */
+  --sgk-c7: #F8B67D;                    /* [RM_LIST_GROUP_REGULAR] */
+  --sgk-c7i: #F69B4C;                   /* [RM_LIST_GROUP_INTENSIFIED] */
+  --sgk-link: #00689E;                  /* [RM_COL_LINK_TEXT_REGULAR] [추정] */
+
+  /* 하단: 테두리 있는 메시지 상자 + 강조 버튼. 상태표시줄은 없다 */
+  --sgk-footer-h: 40px;                 /* [실측] = RM_MET_FOOTER_HEIGHT */
+  --sgk-footer-bg: #FFFFFF;             /* [실측] */
+  --sgk-footer-border: #89919A;         /* [실측] */
+  --sgk-footer-radius: 3px;             /* [실측] */
+  --sgk-footer-margin: 0 4px 1px;       /* [실측] */
+  --sgk-footer-padx: 5px;               /* [실측] */
+  --sgk-pbtn-h: 26px;                   /* [실측] */
+  --sgk-pbtn-padx: 9px;
+  --sgk-pbtn-radius: 4px;
+  --sgk-pbtn-bg: #FFFFFF;
+  --sgk-pbtn-text: #0854A0;
+  --sgk-pbtn-border: #0854A0;
+  --sgk-pbtn-hover-bg: #EBF5FE;
+  --sgk-pbtn-emph-bg: #0A6ED1;          /* [실측] (XML PBEmphasized 조각 #007CC0 와 다름) = sap_fiori_3 강조 버튼 */
+  --sgk-pbtn-emph-text: #FFFFFF;        /* [실측] */
+  --sgk-pbtn-emph-hover: #085CAF;       /* [추정] sap_fiori_3 강조 버튼 hover */
+  --sgk-pbtn-emph-weight: 700;          /* [실측] */
+  --sgk-status-h: 0px;
+  --sgk-status-bg: transparent;
+  --sgk-status-border: transparent;
+  --sgk-status-text: #32363A;
+  --sgk-status-sep: transparent;
+  --sgk-status-tri: #D1E8FF;
+}
+
+/* Quartz 전용 배치 */
+.sgk[data-theme="quartz"] .sgk-title-text { position: absolute; left: 50%; transform: translateX(-50%); }   /* [실측] 제목 가운데 */
+.sgk[data-theme="quartz"] .sgk-title .sgk-back .sgk-ic > i { color: #FFFFFF !important; }
+.sgk[data-theme="quartz"] .sgk-tbbtn.is-menu::after { border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 7px; height: 7px; transform: rotate(45deg); margin: -5px 0 0 3px; }
+.sgk[data-theme="quartz"] .sgk-alvbtn.is-dd { padding-right: 24px; background: linear-gradient(#0854A0, #0854A0) no-repeat right 19px top 0 / 1px 100%, #FFFFFF; }
+.sgk[data-theme="quartz"] .sgk-alvbtn.is-dd::after { position: absolute; right: 6px; top: 6px; margin: 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 6px; height: 6px; transform: rotate(45deg); }
+.sgk[data-theme="quartz"] .sgk-alvbtn.is-pressed { color: #FFFFFF; }
+.sgk[data-theme="quartz"] .sgk-alvbtn.is-pressed .sgk-ic > i { color: #FFFFFF !important; }
+.sgk[data-theme="quartz"] .sgk-grid th { font-weight: normal; }
+.sgk[data-theme="quartz"] .sgk-block-head { padding-bottom: 3px; align-items: flex-end; }
+
+/* 여러 조각 아이콘은 Belize 글꼴에서 겹침 글리프가 다른 그림이라 SAPGUI-icons 로 그린다 (회색 부분은 파란 단색) */
+.sgk[data-theme="quartz"] .sgk-ic.is-multi { font-family: "SAPGUI-icons"; }

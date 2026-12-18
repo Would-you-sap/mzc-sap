@@ -1,0 +1,24 @@
+node_modules/
+dist/
+# The MCP server is bundled in vendor/abap-mcp-adt (source + built dist), so it is
+# tracked. Its node_modules stays ignored by the rule above.
+!vendor/abap-mcp-adt/**/dist/
+.omc/
+.mzc-sap/
+*.log
+.env
+.DS_Store
+.claude/settings.local.json
+
+# local dev tool state (never commit)
+.claude/
+.cursor/
+.entire/
+
+# exception: bundled keyring for git-clone distribution
+!runtime-deps/**/node_modules/
+!runtime-deps/**/node_modules/**
+
+# Python
+__pycache__/
+*.pyc

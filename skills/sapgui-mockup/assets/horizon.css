@@ -1,0 +1,363 @@
+/* SAP GUI 시안 키트: Horizon (Morning Horizon, sap_horizon) 테마. SAP GUI for Windows 8.10 부터 있다.
+   출처 표기:
+     [실측]     = S4H 를 Horizon 으로 띄운 본 화면(Easy Access, 선택화면, 다중 선택 창, 전체 화면 ALV, 오류 메시지)의
+                  창 캡처 픽셀과 SAP GUI 스크립팅이 알려 준 요소 좌표 (150% 배율, 2026-12-11). 1/1.5 로 환산한 값이다.
+     [H.h 키]   = 8.10 설치본 Theming\Base\Horizon.h 의 컨트롤 항목 값 (2026-12-11 추출, 1,506개 항목).
+     [실측-옵션] = Horizon 으로 뜬 SAP GUI 옵션 창 스크린샷(150% 배율, 2026-12-11) 픽셀을 1/1.5 로 환산한 값.
+     [Q실측]    = Quartz 실측값을 그대로 쓴 배치 치수 (Horizon 본 화면에서 아직 재지 못한 곳).
+     [XML]      = SapRm.dll 의 HORIZON_THEMEXML 값. 8.10 에서 이 XML 은 QUARTZ_THEMEXML 과 바이트까지 같다.
+     [미대조]    = Horizon 본 화면과 아직 대조하지 못한 값. references/calibration.md 5장 참고.
+   글꼴은 72 (@sapFontFamily). 한글은 72 에 글리프가 없어 맑은 고딕으로 대체된다. */
+
+.sgk[data-theme="horizon"] {
+  --sgk-font: "72", "Malgun Gothic", "Arial Unicode MS", Arial, sans-serif;   /* [@sapFontFamily] */
+  --sgk-fs: 14px;                       /* [H.h Text.font_height] */
+  --sgk-text: #1D2D3E;                  /* [@sapTextColor] [실측] 제목, 상자 제목, 메시지 글자 */
+  --sgk-output-text: #131E29;           /* [H.h Label.Text.color = @sapField_TextColor] */
+  --sgk-icon-font: "SAPGUI-Belize-Icons";  /* [XML RM_FONT_SAPGUI_SYMBOL_REGULAR] */
+  --sgk-icon-mono: #0064D9;
+  --sgk-icon-neutral: #0064D9;          /* [@sapButton_IconColor] [실측] 툴바 아이콘 단색. 의미색은 유지 */
+  --sgk-screen-bg: #F5F6F7;             /* [H.h UserArea] [실측] */
+  --sgk-win-border: #556B81;            /* [H.h Frame.Border] [실측] */
+  --sgk-win-min-h: 660px;
+
+  /* 창 머리(Caption): 브랜드 파랑 바탕에 메뉴, 오른쪽에 시스템 정보와 창 단추 */
+  --sgk-menubar-h: 31px;                /* [실측] 47px / 1.5. 창 테두리 1px 과 합쳐 32 */
+  --sgk-menubar-bg: #0051B0;            /* [H.h Caption = darken(@sapBrandColor,13)] [실측]. 활성 창이 아니면 #789FCB */
+  --sgk-menubar-border: #0051B0;        /* [H.h Caption.Border.bottom.width = 0] */
+  --sgk-menubar-text: #FFFFFF;          /* [H.h MenuButton.Text] [실측] */
+  --sgk-menubar-fs: 14px;               /* [실측] 글자 상자 높이 14px */
+  --sgk-menubar-padl: 16px;             /* [실측] 햄버거가 창 안쪽에서 16px */
+  --sgk-menubar-itempadx: 10px;         /* [실측] 메뉴 글자 사이 약 19.5px */
+  --sgk-menubar-underline: underline;   /* [실측] */
+  --sgk-menubar-sep: #D9D9D9;           /* [H.h NCSeparator] */
+  --sgk-menubar-active-bg: transparent;
+  --sgk-menubar-active-border: transparent;
+  --sgk-winctl-bg: transparent;
+  --sgk-winctl-glyph: #FFFFFF;
+
+  /* Fiori 계열 배치라 시스템 툴바가 없다 */
+  --sgk-systb-h: 0px;
+  --sgk-systb-bg: none;
+  --sgk-systb-border: transparent;
+  --sgk-systb-sep: #D9D9D9;
+  --sgk-okcode-border: #C8D1DA;
+  --sgk-systb-gap-h: 0px;
+  --sgk-systb-gap-bg: none;
+  --sgk-systb-gap-border: transparent;
+
+  /* 머리 막대(Titlebar): 흰 바탕, 뒤로가기, SAP 로고, 가운데 제목 */
+  --sgk-title-h: 49px;                  /* [실측] 72px / 1.5 = 48 + 아래 선 */
+  --sgk-title-bg: #FFFFFF;              /* [H.h Titlebar = @sapShellColor] [실측] */
+  --sgk-title-border: #FFFFFF;
+  --sgk-title-border-bottom: #A8B2BD;   /* [H.h Toolbar.Border 위쪽 선] [실측] */
+  --sgk-title-text: #1D2D3E;            /* [@sapShell_TextColor] [실측] */
+  --sgk-title-font: 400 21.5px "72", "Malgun Gothic", sans-serif;  /* [H.h Titlebar.Text.font_height 24] 이지만 [실측] 한글 제목은 폭과 높이가 24px 의 0.9 배였다. 보통 굵기 */
+  --sgk-title-pad: 0 12px 0 13px;       /* [실측] 뒤로 단추 상자(34x34)가 창 안쪽에서 13.3px */
+
+  /* 툴바 */
+  --sgk-apptb-h: 47px;                  /* [실측] 위 선 + 70px + 아래 선 = 72px / 1.5 = 48. 위 선은 머리 막대 쪽에 그린다 */
+  --sgk-apptb-bg: #FFFFFF;              /* [H.h Toolbar] [실측] */
+  --sgk-apptb-border: #A8B2BD;          /* [H.h Toolbar.Border = @sapGroup_TitleBorderColor] [실측] */
+  --sgk-apptb-text: #0064D9;
+  --sgk-apptb-gap: 8px;                 /* [실측] 버튼 사이 12px / 1.5 */
+  --sgk-apptb-padx: 19px;               /* [실측] 명령 필드와 Exit 가 창 안쪽에서 19.3px */
+  --sgk-tbbtn-h: 26px;                  /* [실측] 39px / 1.5 */
+  --sgk-tbbtn-padx: 3px;                /* [실측] Exit 32px, 아이콘 버튼 25.3px */
+  --sgk-tbbtn-gap: 5px;
+  --sgk-tbbtn-radius: 8px;              /* [@sapButton_BorderCornerRadius] */
+  --sgk-tbbtn-text: #0064D9;            /* [H.h ToolbarButton.Text = @sapButton_Lite_TextColor] [실측] */
+  --sgk-tbbtn-fs: 14px;
+  --sgk-tbbtn-hover-bg: #EAECEE;        /* [H.h ToolbarButton-Hover] */
+  --sgk-tbbtn-hover-border: #BCC3CA;    /* [H.h ToolbarButton-Hover.Border] */
+
+  /* 본문, 선택화면 블록: 제목은 상자 밖, 상자는 흰 바탕에 둥근 테두리 */
+  --sgk-content-pad: 17px 12px 12px;    /* [실측] 상자가 툴바 아래 16.7px, 창 안쪽에서 12px */
+  --sgk-logo-color: #009EDC;            /* [실측] */
+  --sgk-block-cols: 118.93;             /* [실측] 상자 폭 1784px / 1.5 = 1189.3px (118칸 + 9.3px) */
+  --sgk-block-inner: 0.9;               /* [실측] 레이블이 상자 테두리에서 20px(2칸), 입력이 340px(34칸) */
+  --sgk-block-bg: transparent;
+  --sgk-block-border: transparent;
+  --sgk-block-radius: 8px;              /* [@sapGroup_BorderCornerRadius] [실측] */
+  --sgk-block-gap: 17px;                /* [실측] 상자 사이 25px / 1.5 */
+  --sgk-block-head-h: 25px;             /* [실측] 제목 띠 38px / 1.5 */
+  --sgk-block-head-bg: transparent;     /* [H.h GroupboxTitle = @sapGroup_TitleBackground] */
+  --sgk-block-head-border: transparent;
+  --sgk-block-head-text: #1D2D3E;       /* [@sapGroup_TitleTextColor] [실측] */
+  --sgk-block-head-weight: 400;         /* [H.h GroupboxTitle font_weight NORMAL] [실측] */
+  --sgk-block-head-fs: 16px;            /* [H.h GroupboxTitle font_height 16] [실측] */
+  --sgk-block-head-padx: 0px;           /* [실측] 제목 글자가 상자 테두리와 같은 줄에서 시작 */
+  --sgk-block-body-bg: #FFFFFF;         /* [H.h Groupbox = @sapGroup_ContentBackground] [실측] */
+  --sgk-block-body-border: #D9D9D9;     /* [H.h Groupbox.Border] [실측] 옆과 아래. 위는 #A8B2BD */
+  --sgk-block-pad: 5px 0 15px;          /* [실측] 첫 입력 위 9.3px, 마지막 입력 아래 18px */
+  --sgk-cw: 10px;                       /* [실측] 다이나프로 1칸 15px / 1.5 */
+  --sgk-rh: 32px;                       /* [실측] 행 간격 48px / 1.5 */
+
+  /* 레이블: 오른쪽 정렬 + 콜론 (Fiori 기능 켬). 레이블 칸이 입력 바로 앞까지 온다 (아래 전용 규칙) */
+  --sgk-label-text: #131E29;            /* [H.h Label.Text = @sapField_TextColor] [실측] */
+  --sgk-label-req: #BA066C;             /* [H.h Label-Asterisk = @sapField_RequiredColor] [실측] */
+  --sgk-label-line: transparent;
+  --sgk-label-justify: flex-end;        /* [실측] */
+  --sgk-label-pad: 0 6.67px 0 0;        /* [실측] 콜론 끝에서 입력까지 10px / 1.5 */
+  --sgk-label-suffix: ":";              /* [실측] */
+
+  /* 입력필드: 옅은 테두리에 아래 선만 진하다 */
+  --sgk-input-h: 26px;                  /* [실측] 39px / 1.5 */
+  --sgk-input-bg: #FFFFFF;              /* [@sapField_Background] [실측] */
+  --sgk-input-border: #C8D1DA;          /* [H.h InputField.Border = lighten(@sapField_BorderColor,40)] [실측] */
+  --sgk-input-border-bottom: #556B81;   /* [H.h InputField.Border.bottom = @sapField_BorderColor] [실측] */
+  --sgk-input-radius: 4px;              /* [@sapField_BorderCornerRadius] */
+  --sgk-input-text: #131E29;            /* [@sapField_TextColor] [실측] */
+  --sgk-input-padx: 5px;                /* [H.h InputField.paddingLeft] */
+  --sgk-input-font: "DotumChe", "GulimChe", "Malgun Gothic", monospace;   /* [실측] 한국어 Windows 의 입력 글자는 고정폭 돋움체 (Quartz 캡처도 같다). 파일 경로 입력은 본문 글꼴 */
+  --sgk-input-fs: 13.33px;              /* [실측] 20px / 1.5, 숫자 1칸 6.7px */
+  --sgk-input-extra: 9.33px;            /* [실측] 입력 폭 = 15px x 글자 수 + 14px (150% 화면) */
+  --sgk-input-focus-bg: #FFFFFF;        /* [@sapField_Focus_Background] [실측] */
+  --sgk-input-focus-border: #C8D1DA;
+  --sgk-focus-mark: #0032A5;            /* [@sapContent_FocusColor] [실측] 포커스는 2px 테두리 (아래 전용 규칙) */
+  --sgk-req-mark: #BA066C;
+  --sgk-input-ro-bg: #EAECEE;           /* [@sapField_ReadOnly_Background] */
+  --sgk-f4-w: 20px;                     /* [실측] 30px / 1.5 */
+  --sgk-f4-gap: 0px;
+  --sgk-f4-bg: #FFFFFF;
+  --sgk-f4-border: #C8D1DA;             /* [H.h F4Button.Border.top/right] [실측] */
+  --sgk-multi-bg: #FFFFFF;              /* [H.h Button] [실측] */
+  --sgk-multi-border: #BCC3CA;          /* [@sapButton_BorderColor] [실측] */
+  --sgk-radio-border: #556B82;          /* [실측] 체크박스 테두리 */
+  --sgk-radio-on-border: #556B82;       /* [실측-옵션] 켜져도 테두리 색은 같다 */
+  --sgk-radio-dot: #0064D9;             /* [@sapSelectedColor] */
+  --sgk-check-mark: #0064D9;            /* [실측-옵션] */
+  --sgk-check-radius: 3px;              /* [실측-옵션] */
+
+  /* ALV 그리드 */
+  --sgk-alv-bg: transparent;
+  --sgk-alv-frame: transparent;
+  --sgk-alv-tb-h: 46px;                 /* [Q실측] 컨트롤 ALV 의 자체 툴바 [미대조] */
+  /* 전체 화면 ALV(REUSE_ALV_GRID_DISPLAY)는 표준 기능이 애플리케이션 툴바에 테두리 없는 아이콘 버튼으로 나온다 [실측].
+     화면 설정 fullscreen: true 가 이 배치다. 컨테이너에 올린 ALV(cl_gui_alv_grid)의 자체 툴바는 Horizon 에서 아직 재지 못해
+     Quartz 실측 구조(띠 없음, Button 키 모양 버튼)에 Horizon.h 값을 넣어 그린다 [미대조] */
+  --sgk-alv-tb-bg: transparent;         /* [Q실측] 툴바 띠 없음 (화면 바탕) */
+  --sgk-alv-tb-border: transparent;
+  --sgk-alv-tb-gap: 8px;                /* [Q실측] */
+  --sgk-alv-tb-padx: 0px;               /* [Q실측] */
+  --sgk-alv-tb-sep: #D9D9D9;            /* [@sapToolbar_SeparatorColor] */
+  --sgk-alv-tb-sepmx: 2px;
+  --sgk-alvbtn-h: 26px;                 /* [H.h Button.height] */
+  --sgk-alvbtn-padx: 5px;               /* [H.h Button.paddingLeft] */
+  --sgk-alvbtn-bg: #FFFFFF;             /* [H.h Button = @sapButton_Background] */
+  --sgk-alvbtn-border: #BCC3CA;         /* [H.h Button.Border = @sapButton_BorderColor] */
+  --sgk-alvbtn-radius: 8px;             /* [H.h Button.Border.radius] */
+  --sgk-alvbtn-text: #0064D9;           /* [H.h Button.Text] */
+  --sgk-alvbtn-hover-bg: #EAECEE;       /* [H.h Button-Hover] */
+  --sgk-alvbtn-pressed-bg: #E3F1FF;     /* [H.h ToggleButton-Toggled] */
+  --sgk-alvbtn-pressed-border: #0064D9; /* [@sapButton_Selected_BorderColor] */
+  --sgk-grid-frame: #A8B2BD;            /* [H.h TableBorder] [실측] */
+  --sgk-grid-empty-bg: #F5F6F7;         /* [H.h TableEmptySpace] */
+  --sgk-grid-fs: 14px;
+  --sgk-grid-row-h: 26px;               /* [실측] 행 간격 39px / 1.5 (H.h TableRow.height 25 + 선) */
+  --sgk-grid-head-h: 31.67px;           /* [실측] 머리글 46px + 아래 선 = 47px / 1.5 = 31.33. 브라우저가 표 칸 높이를 내려 잘라서 31.67 로 둔다 */
+  --sgk-grid-head-bg: #FFFFFF;          /* [@sapList_HeaderBackground] [실측] */
+  --sgk-grid-head-text: #1D2D3E;        /* [@sapList_HeaderTextColor] [실측] */
+  --sgk-grid-head-sep: #E5E5E5;         /* [H.h TableColumnHeader.Border.right] [실측] */
+  --sgk-grid-head-bottom: #A8B2BD;      /* [@sapList_HeaderBorderColor] [실측] */
+  --sgk-grid-head-fs: 14px;
+  --sgk-grid-head-sel-bg: #FFFFFF;
+  --sgk-grid-sel-w: 28px;               /* [Q실측] 선택 열. Horizon 에서는 [미대조] */
+  --sgk-grid-sel-bg: #FFFFFF;           /* [H.h TableCheckBoxRowSelector] */
+  --sgk-grid-selsep: #E5E5E5;
+  --sgk-selcb-display: inline-block;    /* 선택 열에 체크박스 */
+  --sgk-grid-selbtn-on: #EBF8FF;
+  --sgk-grid-cell-padx: 3px;            /* [실측] 글자가 칸 선에서 약 5px / 1.5 */
+  --sgk-grid-cw: 8.667px;               /* [실측] 열 폭 = 13px x 출력 길이 + 42px (150% 화면). 열 설정 w 가 출력 길이 */
+  --sgk-grid-cw-extra: 28px;
+  --sgk-grid-cell-bg: #EAECEE;          /* [H.h TableRow-ReadOnly] [실측] 조회 전용 칸 */
+  --sgk-grid-cell-alt: #F2F2F2;         /* [실측] 줄무늬(ZEBRA) 짝수 행. = H.h AbapListNormal-Intensified. @sapList_AlternatingBackground(#F5F6F7)가 아니었다 */
+  --sgk-grid-cell-text: #131E29;        /* [실측] = @sapField_TextColor */
+  --sgk-grid-key-bg: #E1F4FF;           /* [실측] 키 열. = H.h AbapListKey. 줄무늬 짝수 행에서는 칠하지 않는다 (아래 전용 규칙) */
+  --sgk-grid-keysep: #8C8C8C;           /* [@sapList_TableFixedBorderColor] [미대조] */
+  --sgk-grid-line: transparent;         /* 행 사이 선은 점선이라 아래 전용 규칙에서 그린다 [실측] */
+  --sgk-grid-vline: #E5E5E5;            /* [@sapList_BorderColor] [실측] */
+  --sgk-grid-selrow-bg: #EBF8FF;        /* [@sapList_SelectionBackgroundColor] [실측] */
+  --sgk-grid-total-bg: #FEE056;         /* [XML RM_COL_ALV_GRID_TOTALS_BKGND] [미대조] */
+  --sgk-grid-total-text: #1D2D3E;
+  --sgk-grid-total-weight: 700;
+  --sgk-grid-subtotal-bg: #FFF3BD;      /* [XML RM_COL_ALV_GRID_SUB_TOTALS_BKGND] [미대조] */
+  --sgk-grid-lv2-text: #1D2D3E;
+  --sgk-c1: #E8E8E8;                    /* [H.h AbapListHeading] */
+  --sgk-c2i: #F2F2F2;                   /* [H.h AbapListNormal-Intensified] [실측] */
+  --sgk-c3: #FFF8D6;                    /* [H.h AbapListTotal = @sapWarningBackground] */
+  --sgk-c3i: #FFEE9E;                   /* [H.h AbapListTotal-Intensified] */
+  --sgk-c4: #E1F4FF;                    /* [H.h AbapListKey = @sapInformationBackground] [실측] */
+  --sgk-c5: #AFE4BE;                    /* [H.h AbapListPositive] */
+  --sgk-c5i: #256F3A;                   /* [H.h AbapListPositive-Intensified = @sapPositiveColor] */
+  --sgk-c5i-text: #FFFFFF;
+  --sgk-c6: #F98585;                    /* [H.h AbapListNegative] */
+  --sgk-c6i: #AA0808;                   /* [H.h AbapListNegative-Intensified = @sapNegativeColor] */
+  --sgk-c6i-text: #FFFFFF;
+  --sgk-c7: #FFAA67;                    /* [H.h AbapListGroup] */
+  --sgk-c7i: #FF8D34;                   /* [H.h AbapListGroup-Intensified] */
+  --sgk-link: #131E29;                  /* [실측] ALV 핫스팟은 파랑이 아니라 본문색에 밑줄이다 */
+
+  /* 하단: 둥근 테두리 상자 + 강조 버튼. 상태표시줄은 없다 */
+  --sgk-footer-h: 40px;                 /* [H.h Footer.height] [실측] 60px / 1.5 */
+  --sgk-footer-bg: #FFFFFF;             /* [@sapPageFooter_Background] [실측] */
+  --sgk-footer-border: #758CA4;         /* [H.h Footer.Border = @sapContent_ForegroundBorderColor] [실측]. 메시지가 있으면 종류별 색 (아래 전용 규칙) */
+  --sgk-footer-radius: 12px;            /* [@sapElement_BorderCornerRadius] [실측-옵션] */
+  --sgk-footer-margin: 0 7.33px 7.33px; /* [실측] 옆과 아래 11px / 1.5 */
+  --sgk-footer-padx: 8px;               /* [실측] Execute 오른쪽 14px / 1.5 (테두리 포함) */
+  --sgk-pbtn-h: 26px;                   /* [H.h Button.height] [실측] Execute 는 40px / 1.5 = 26.7 */
+  --sgk-pbtn-padx: 6px;                 /* [실측] Execute 폭 66.7px */
+  --sgk-pbtn-radius: 8px;               /* [@sapButton_BorderCornerRadius] [실측-옵션] */
+  --sgk-pbtn-bg: transparent;           /* [실측-옵션] 푸터의 일반 버튼(Cancel, Apply, Help)은 바탕과 테두리가 없다 = ToolbarButton */
+  --sgk-pbtn-text: #0064D9;             /* [실측-옵션] = @sapButton_Lite_TextColor */
+  --sgk-pbtn-border: transparent;       /* [실측-옵션] */
+  --sgk-pbtn-hover-bg: #EAECEE;         /* [H.h ToolbarButton-Hover] */
+  --sgk-pbtn-emph-bg: #0070F2;          /* [@sapButton_Emphasized_Background] [실측] */
+  --sgk-pbtn-emph-text: #FFFFFF;
+  --sgk-pbtn-emph-hover: #0064D9;       /* [@sapButton_Emphasized_Hover_Background] */
+  --sgk-pbtn-emph-weight: 700;          /* [H.h EmphasizedButton font_weight BOLD] [실측] */
+  --sgk-status-h: 0px;
+  --sgk-status-bg: transparent;
+  --sgk-status-border: transparent;
+  --sgk-status-text: #131E29;
+  --sgk-status-sep: transparent;
+  --sgk-status-tri: #FFFFFF;
+}
+
+/* ---------- 창 머리, 머리 막대, 툴바 ---------- */
+.sgk[data-theme="horizon"] .sgk-mb-ham { width: 16px; margin: 0 8px 0 0; }                       /* [실측] 16 x 12, 첫 메뉴 글자는 창 안쪽에서 50px */
+.sgk[data-theme="horizon"] .sgk-mb-right { padding-right: 18px; }                               /* [실측] */
+.sgk[data-theme="horizon"] .sgk-menubar .sgk-mb-item { border-radius: 8px; }
+.sgk[data-theme="horizon"] .sgk-menubar .sgk-mb-item:hover { background: #003A7D; }             /* [H.h MenuButton-Hover = darken(@sapBrandColor,23)] */
+.sgk[data-theme="horizon"] .sgk-mb-right .sgk-mb-wc { border-left-color: rgba(255, 255, 255, .45); }
+.sgk[data-theme="horizon"] .sgk-title-text { position: absolute; left: 50%; transform: translateX(-50%); }   /* [실측] 제목이 창 가운데 */
+.sgk[data-theme="horizon"] .sgk-title .sgk-back .sgk-ic > i { color: #0064D9 !important; }     /* [실측] 뒤로 단추는 파랑, 10.7 x 18 */
+.sgk[data-theme="horizon"] .sgk-title .sgk-back { border: 1px solid transparent; border-radius: 8px; }
+.sgk[data-theme="horizon"] .sgk-title .sgk-back:hover { background: #EAECEE; border-color: #BCC3CA; }   /* [H.h BackButton-Hover] */
+.sgk[data-theme="horizon"] .sgk-title .sgk-logo { --sgk-ic-size: 31px; margin: 0 16px 0 8px; }  /* [실측] 뒤로 단추에서 8px */
+.sgk[data-theme="horizon"] .sgk-title .sgk-logo .sgk-ic { transform: scaleX(1.129); transform-origin: left center; }   /* [실측] 로고 70 x 31.3 (Quartz 는 62 x 31) */
+.sgk[data-theme="horizon"] .sgk-okcombo { width: 156px; height: 26px; margin-right: 0; border-color: #C8D1DA; border-bottom-color: #556B81; }   /* [실측] 234 x 39 */
+.sgk[data-theme="horizon"] .sgk-okcombo::after { top: 7px; }
+.sgk[data-theme="horizon"] .sgk-tbbtn { min-width: 25.33px; justify-content: center; --sgk-ic-size: 14px; }   /* [실측] 아이콘만 있는 버튼 38px / 1.5, 간격 50px. 아이콘 글리프 11~12 x 12~15px */
+/* 버튼 아이콘은 한 가지 색 선 그림이다 [실측]. 8.10 의 SAPGUI-Belize-Icons 글꼴에서 첫 조각 글리프가 실제 화면과 같은 그림이다
+   (상세 = 체크 돋보기, 로컬 파일 = 상자와 화살표, 정보 = 네모 안 i). 겹침 조각과 색은 그리지 않는다.
+   표 안 아이콘(신호등 등)과 메시지 아이콘은 SAPGUI-icons 여러 조각에 의미 색을 그대로 쓴다 [실측] */
+.sgk[data-theme="horizon"] .sgk-ic.is-multi { font-family: "SAPGUI-icons"; }   /* 여러 조각 아이콘 기본: Belize 의 겹침 글리프는 다른 그림이다 (quartz.css 와 같은 처리) */
+.sgk[data-theme="horizon"] :is(.sgk-tbbtn, .sgk-alvbtn, .sgk-pbtn, .sgk-multi, .sgk-back) .sgk-ic { font-family: var(--sgk-icon-font); }
+.sgk[data-theme="horizon"] :is(.sgk-tbbtn, .sgk-alvbtn, .sgk-pbtn, .sgk-multi, .sgk-back) .sgk-ic > i:not(:first-child) { display: none; }
+.sgk[data-theme="horizon"] :is(.sgk-tbbtn, .sgk-alvbtn, .sgk-pbtn, .sgk-multi) .sgk-ic > i[data-c] { color: #0064D9 !important; }
+.sgk[data-theme="horizon"] .sgk-tbbtn.is-menu::after { border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 7px; height: 7px; transform: rotate(45deg); margin: -5px 0 0 3px; }
+
+/* ---------- 선택화면 ---------- */
+/* 블록 상자: 제목 띠 아래에 바로 상자. 위쪽 선만 진하다 [H.h Groupbox.Border.top = @sapGroup_TitleBorderColor] [실측] */
+.sgk[data-theme="horizon"] .sgk-block { border: 0; }
+.sgk[data-theme="horizon"] .sgk-block-body { border-top-color: #A8B2BD; }
+
+/* 입력 줄 세로 가운데 맞춤을 transform 없이 한다. 위아래 선 색이 달라 반 픽셀 걸치면 번져 보이기 때문이다 */
+.sgk[data-theme="horizon"] .sgk-col { top: 0; bottom: 0; transform: none; }
+/* 한글 글자는 실제 화면에서 브라우저보다 아래에 놓인다 (DirectWrite 와 브라우저의 글자 기준선 차이) [실측].
+   가운데 정렬 상자에 위 여백을 주면 그 절반만큼 내려간다: 레이블 3.3px, "to" 1.3px, 상자 제목 2px */
+.sgk[data-theme="horizon"] .sgk-label { padding-top: 6.67px; }
+.sgk[data-theme="horizon"] .sgk-to { padding-top: 2.67px; }
+.sgk[data-theme="horizon"] .sgk-block-head { padding-top: 4px; }
+.sgk[data-theme="horizon"] .sgk-col[data-act="check"] > .sgk-clabel { position: relative; top: 3.33px; }
+
+/* 레이블 칸은 32칸이고 입력 바로 앞에서 끝난다. 필수 표시는 콜론 뒤에 온다: "판매조직:*" [실측] */
+.sgk[data-theme="horizon"] .sgk-label { width: calc(var(--sgk-cw) * (var(--w, 31) + 1)); }
+.sgk[data-theme="horizon"] .sgk-label::after { order: 1; }
+.sgk[data-theme="horizon"] .sgk-label .sgk-req { order: 2; margin: 0 3px; font-weight: bold; font-size: 17px; position: relative; top: -2.67px; }  /* [H.h Label-Asterisk 여백 3, BOLD] [실측] 별표 4.7 x 6.7px, 글자 윗부분 높이 */
+.sgk[data-theme="horizon"] .sgk-label:has(.sgk-req) { padding-right: 0; }
+/* 범위의 "to" 도 레이블처럼 오른쪽 정렬에 콜론이 붙는다: "to:" [실측] */
+.sgk[data-theme="horizon"] .sgk-to { width: calc(var(--sgk-cw) * 6); justify-content: flex-end; padding-right: 7.33px; color: var(--sgk-label-text); }
+.sgk[data-theme="horizon"] .sgk-to::after { content: ":"; }
+
+/* 포커스: 모서리 표시 대신 입력 안쪽 2px 테두리 [H.h Focus.StrokeStyle.color, InputField.Focus.StrokeStyle.width] [실측] */
+.sgk[data-theme="horizon"] .sgk-input.is-focus { outline: 2px solid var(--sgk-focus-mark); outline-offset: -2px; }
+.sgk[data-theme="horizon"] .sgk-input.is-focus::before,
+.sgk[data-theme="horizon"] .sgk-input.is-focus::after,
+.sgk[data-theme="horizon"] .sgk-input.is-req:empty::before { content: none; }
+/* 읽기 전용: 테두리 없이 회색 바탕, 아래 점선 [H.h InputField-ReadOnly, dashArray 3,3] */
+.sgk[data-theme="horizon"] .sgk-input.is-readonly { border-color: #EAECEE; border-bottom: 1px dashed #556B81; border-radius: 4px 4px 0 0; }
+/* 숫자형 입력은 오른쪽 정렬이고 끝에 약 2칸 반을 비운다 [실측] P_MAX(TYPE i) 한 건 */
+.sgk[data-theme="horizon"] .sgk-input.is-num { padding-right: 12.67px; }
+/* 오류 난 입력: 분홍 바탕, 아래 2px 빨강 [실측] SA38 오류 화면. = @sapField_InvalidBackground, @sapField_InvalidColor. 사용자 정의 화면에서 is-error 로 쓴다 */
+.sgk[data-theme="horizon"] .sgk-input.is-error { background: #FFEAF4; border-color: #FFC6E1; border-bottom: 2px solid #E90B0B; }
+/* 강조 레이블(다이나프로 Intensified)은 파랑 [H.h Label-Intensified = @sapLinkColor] [실측] SA38 의 Program */
+.sgk[data-theme="horizon"] .sgk-label.is-intensified { color: #0064D9; }
+/* 검색 도움말 단추: 커서가 있는 입력 오른쪽에 붙는다 [H.h F4Button: 왼쪽 선 없음, 아래 선 진함] [실측] 폭 20px */
+.sgk[data-theme="horizon"] .sgk-f4 { border-left: 0; border-bottom-color: #556B81; border-radius: 0 4px 4px 0; margin-left: 0; }
+.sgk[data-theme="horizon"] .sgk-f4 .sgk-ic > i { color: #131E29 !important; }                   /* [H.h F4Button.Icon = @sapField_TextColor] [실측] */
+/* 다중 선택 단추: 흰 바탕, 둥근 테두리, 상자와 화살표 아이콘(B_MORE) [실측] 59 x 41 px */
+.sgk[data-theme="horizon"] .sgk-multi { width: 39px; height: 27px; margin-left: 0; border-radius: 8px; --sgk-ic-size: 16px; }
+.sgk[data-theme="horizon"] .sgk-multi.is-on .sgk-ic > i[data-c] { color: #256F3A !important; }          /* 값이 들어 있을 때 [미대조] */
+.sgk[data-theme="horizon"] .sgk-radio,
+.sgk[data-theme="horizon"] .sgk-check { width: 15.33px; height: 15.33px; border-width: 1.33px; }  /* [실측] 23px / 1.5, 테두리 2px / 1.5 */
+.sgk[data-theme="horizon"] .sgk-radio.is-on::after { width: 7px; height: 7px; }
+/* 체크박스(AS CHECKBOX): 글자가 레이블 자리에 오른쪽 정렬로 오고 상자는 입력 칸에 놓인다: "미완료 오더만: □" [실측].
+   한 줄에 하나씩 두는 라디오(stack)도 같은 배치로 그린다 [미대조] */
+.sgk[data-theme="horizon"] .sgk-col[data-act="check"],
+.sgk[data-theme="horizon"] .sgk-col[data-act="radio"]:has(> .sgk-radio:first-child) { width: calc(var(--sgk-cw) * (33 - var(--c, 1)) + 18px); min-width: max-content; justify-content: flex-end; }
+.sgk[data-theme="horizon"] .sgk-col[data-act="check"] > .sgk-check,
+.sgk[data-theme="horizon"] .sgk-col[data-act="radio"] > .sgk-radio:first-child { order: 9; margin-left: 9.33px; }
+.sgk[data-theme="horizon"] .sgk-col[data-act="check"] > .sgk-clabel,
+.sgk[data-theme="horizon"] .sgk-col[data-act="radio"] > .sgk-radio:first-child ~ .sgk-clabel { margin-left: 0; color: var(--sgk-label-text); }
+.sgk[data-theme="horizon"] .sgk-col[data-act="check"] > .sgk-clabel::after,
+.sgk[data-theme="horizon"] .sgk-col[data-act="radio"] > .sgk-radio:first-child ~ .sgk-clabel::after { content: ":"; }
+
+/* ---------- ALV ---------- */
+/* ALV 머리글과 메시지 줄의 한글은 본문 한글의 0.75 배(10.5px)였다 [실측] "가격 조건 금액" 62 x 10 px, "500건 조회 완료" 의 숫자는 본문 크기. 맑은 고딕을 75% 로 줄인 대체 글꼴을 한글에만 붙인다 */
+@font-face { font-family: "SGK Hangul Small"; src: local("Malgun Gothic"), local("맑은 고딕"); size-adjust: 75%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+.sgk[data-theme="horizon"] .sgk-content.is-alv { padding: 8px 9px 10px; }                        /* [Q실측] 자체 툴바가 있는 ALV [미대조] */
+.sgk[data-theme="horizon"] .sgk-content.is-alv.is-full { padding: 20px 12px 10px; }              /* [실측] 전체 화면 ALV: 그리드가 툴바 아래 20.7px, 창 안쪽에서 12.7px */
+.sgk[data-theme="horizon"] .sgk-content.is-full .sgk-alv { min-height: 0; flex: 1; }
+.sgk[data-theme="horizon"] .sgk-selcb { width: 14px; height: 14px; border-radius: 3px; }
+.sgk[data-theme="horizon"] tr.is-selected .sgk-selcb::after { left: 4px; top: 1px; }
+.sgk[data-theme="horizon"] .sgk-grid { border-collapse: separate; border-spacing: 0; }
+.sgk[data-theme="horizon"] .sgk-grid th { font-weight: normal; font-family: "72", "SGK Hangul Small", "Malgun Gothic", sans-serif; }   /* 영문 머리글 크기는 [미대조] */
+/* 행 사이 선: 진한 점선 (150% 화면에서 3px 칠하고 1px 비움) [실측]. 세로 선은 옅은 실선 */
+.sgk[data-theme="horizon"] .sgk-grid td { position: relative; }
+.sgk[data-theme="horizon"] .sgk-grid td::after { content: ""; position: absolute; left: 0; right: -1px; bottom: -1px; height: 1px; background: repeating-linear-gradient(90deg, #556B81 0 2px, transparent 2px 2.667px); pointer-events: none; }
+/* 선택한 행: 옅은 파랑 바탕에 위아래 파란 실선 [H.h TableRow-Selected.Border = @sapList_SelectionBorderColor] [실측] */
+.sgk[data-theme="horizon"] .sgk-grid tr.is-selected > td::after { background: #0064D9; }
+.sgk[data-theme="horizon"] .sgk-grid tr.is-selected > td::before { content: ""; position: absolute; left: 0; right: -1px; top: -1px; height: 1px; background: #0064D9; pointer-events: none; z-index: 1; }
+/* 줄무늬 짝수 행에서는 키 열도 줄무늬 색이다 [실측]. 선택·행 색·칸 색 규칙보다 약하게 둔다 */
+:where(.sgk[data-theme="horizon"]) .sgk-grid:where(:not(.no-zebra)) :where(tbody tr:nth-child(even)) > td.k { background: var(--sgk-grid-cell-alt) !important; }
+.sgk[data-theme="horizon"] .sgk-grid .sgk-link { text-decoration: underline; text-underline-offset: 2px; }   /* [실측] 핫스팟 */
+/* 표 안 아이콘: 신호등처럼 넓은 글리프도 칸 가운데에 온다. 글리프 폭이 상자 폭이 되게 첫 조각을 흐름에 둔다 [실측] 신호등 25 x 8px */
+.sgk[data-theme="horizon"] .sgk-grid td .sgk-ic { --sgk-ic-size: 14.5px; width: auto; vertical-align: middle; }
+.sgk[data-theme="horizon"] .sgk-grid td .sgk-ic > i:first-child { position: static; }
+/* 아이콘의 의미 색은 Horizon 색으로 바뀐다. 초록 #256F3A 는 [실측] (신호등, 성공 메시지), 빨강과 노랑은 메시지와 같은 계열로 둔 값 [미대조] */
+.sgk[data-theme="horizon"] .sgk-ic > i[data-c="008A3B"] { color: #256F3A !important; }   /* @sapPositiveColor */
+.sgk[data-theme="horizon"] .sgk-ic > i[data-c="CC1919"] { color: #AA0808 !important; }   /* @sapNegativeColor */
+.sgk[data-theme="horizon"] .sgk-ic > i[data-c="F0AB00"] { color: #E76500 !important; }   /* @sapCriticalColor */
+.sgk[data-theme="horizon"] .sgk-alv-tb .sgk-alvbtn.is-pressed:hover { background: #D9ECFF; border-color: #0064D9; }   /* [H.h ToggleButton-ToggledHover] */
+/* 펼침 버튼: 화살표 앞에 위아래 5px 띄운 구분선 [H.h DropDownButton.divider] */
+.sgk[data-theme="horizon"] .sgk-alvbtn.is-dd { padding-right: 24px; background: linear-gradient(#0064D9, #0064D9) no-repeat right 19px top 5px / 1px calc(100% - 10px), #FFFFFF; }
+.sgk[data-theme="horizon"] .sgk-alvbtn.is-dd:hover { background-color: #EAECEE; }
+.sgk[data-theme="horizon"] .sgk-alvbtn.is-dd.is-pressed { background-color: #E3F1FF; }
+.sgk[data-theme="horizon"] .sgk-alvbtn.is-dd::after { position: absolute; right: 6px; top: 7px; margin: 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; width: 6px; height: 6px; transform: rotate(45deg); }
+
+/* ---------- 하단 ---------- */
+/* 메시지: 아이콘 18px 이 상자 왼쪽에서 12px, 글자는 43.3px 에서 시작한다 [실측] */
+.sgk[data-theme="horizon"] .sgk-footer { padding-left: 11px; }
+.sgk[data-theme="horizon"] .sgk-footer .sgk-msg { gap: 13px; --sgk-ic-size: 18px; font-family: "72", "SGK Hangul Small", "Malgun Gothic", sans-serif; }   /* [실측] 한글 메시지 글자가 본문보다 작다 ("500건 조회 완료" 83 x 11px) */
+/* 메시지가 있으면 상자 테두리가 메시지 종류 색이 된다. 성공 #30914C, 오류 #E90B0B 는 [실측], 경고와 정보는 같은 계열 파라미터 값 [미대조] */
+.sgk[data-theme="horizon"] .sgk-footer:has(.sgk-msg :is([data-ic="s_okay"], [data-ic="s_ledg"], [data-ic="b_okay"], [data-ic="f_okay"])) { border-color: #30914C; }   /* @sapSuccessBorderColor */
+.sgk[data-theme="horizon"] .sgk-footer:has(.sgk-msg :is([data-ic="s_ledr"], [data-ic="m_erro"], [data-ic="m_crit"], [data-ic="b_canc"], [data-ic="f_canc"])) { border-color: #E90B0B; }   /* @sapErrorBorderColor */
+.sgk[data-theme="horizon"] .sgk-footer:has(.sgk-msg :is([data-ic="s_ledy"], [data-ic="m_warn"])) { border-color: #DD6100; }   /* @sapWarningBorderColor */
+.sgk[data-theme="horizon"] .sgk-footer:has(.sgk-msg :is([data-ic="m_info"], [data-ic="b_info"])) { border-color: #0070F2; }   /* @sapInformationBorderColor */
+/* 하단 버튼 hover 테두리 [H.h ToolbarButton-Hover, EmphasizedButton-Hover] */
+.sgk[data-theme="horizon"] .sgk-pbtn:hover { border-color: #BCC3CA; }
+.sgk[data-theme="horizon"] .sgk-pbtn.is-emph:hover { border-color: #0064D9; }
+
+/* ---------- 팝업 ---------- */
+/* 다중 선택 창 [실측]: 각진 1px 테두리, 흰 머리 40px 에 굵은 16px 제목이 가운데, 왼쪽에 메뉴 단추, 오른쪽에 닫기 단추,
+   흰 바탕, 하단 40px 에 테두리 없는 버튼이 오른쪽 정렬. 확인 창(POPUP_TO_CONFIRM)의 버튼 모양은 [미대조] */
+.sgk[data-theme="horizon"] .sgk-popup { background: #FFFFFF; border-color: #758CA4; border-radius: 0; }   /* [H.h PopUpFrame] [실측] */
+.sgk[data-theme="horizon"] .sgk-popup-head { height: 40px; padding: 0 44px; justify-content: center; position: relative; font-weight: bold; font-size: 16px; background: #FFFFFF; color: #1D2D3E; border-bottom: 1px solid #758CA4; }   /* [H.h Caption font 16 BOLD] [실측] */
+.sgk[data-theme="horizon"] .sgk-popup-head::before { content: ""; position: absolute; left: 13px; top: 14px; width: 16px; height: 12px; background: linear-gradient(#0064D9 0 0) 0 0 / 100% 2px no-repeat, linear-gradient(#0064D9 0 0) 0 5px / 100% 2px no-repeat, linear-gradient(#0064D9 0 0) 0 10px / 100% 2px no-repeat; }
+.sgk[data-theme="horizon"] .sgk-popup-head::after { content: "\2715"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #0064D9; font-size: 13px; font-weight: normal; }
+.sgk[data-theme="horizon"] .sgk-popup-foot { min-height: 40px; padding: 6px 9px; align-items: center; border-top: 1px solid #D9D9D9; background: #FFFFFF; }   /* [H.h PopUpFooter = @sapPageFooter_BorderColor] [실측] */
+.sgk[data-theme="horizon"] .sgk-popup-foot .sgk-pbtn:not(.is-emph) { min-width: 26px; justify-content: center; }
+.sgk[data-theme="horizon"] .sgk-popup-foot [data-ic="f_okay"] > i[data-c] { color: #256F3A !important; }   /* [실측] */
+.sgk[data-theme="horizon"] .sgk-popup-foot [data-ic="f_canc"] > i[data-c] { color: #AA0808 !important; }   /* [실측] */

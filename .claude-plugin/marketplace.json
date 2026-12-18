@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "mzc-sap",
+  "version": "0.16.1",
+  "owner": {
+    "name": "Would-you-sap"
+  },
+  "plugins": [
+    {
+      "name": "mzc-sap",
+      "source": "./",
+      "version": "0.16.1",
+      "category": "development",
+      "tags": [
+        "sap",
+        "abap",
+        "s4hana"
+      ]
+    }
+  ]
+}
